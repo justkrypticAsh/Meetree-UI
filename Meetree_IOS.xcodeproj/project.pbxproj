@@ -1,0 +1,452 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		15B28D7F32F2BEA43F9F1447 /* RecordingScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A04F50EBDDB2398405081810 /* RecordingScreen.swift */; };
+		A11B22C33D44E55F66001122 /* AnalyzingScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11B22C33D44E55F66001123 /* AnalyzingScreen.swift */; };
+		B11B22C33D44E55F66001122 /* MeetreeMascotView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B11B22C33D44E55F66001123 /* MeetreeMascotView.swift */; };
+		1C27D3567918CCF918509A23 /* ProfileScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2C30B3BD2AF212FA9493823 /* ProfileScreen.swift */; };
+		1FBCE345E3941AFB1E5C3943 /* ThreadsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7001075A4C83B58D48714C2 /* ThreadsScreen.swift */; };
+		56444D3DE55229C85BB60B94 /* BriefingScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79EF7D7C7B666C29264534DD /* BriefingScreen.swift */; };
+		58EAC2CD5207BE73347D5758 /* ChatScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37AED89469C65082891619BC /* ChatScreen.swift */; };
+		8437847122DDF8798D91BE42 /* AskBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4E9E528B4128AB0BE83212D /* AskBarView.swift */; };
+		9B426B9729424DDECE2CD800 /* MinutesScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 267ED3A08BAC28F60E58D4D4 /* MinutesScreen.swift */; };
+		9B42A03615909E775425CFDB /* MeetreeIOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E7CA1C0299D7C7EDF93A67A /* MeetreeIOSApp.swift */; };
+		AAACDC3E4153251E2BC8080D /* CalendarScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = E450F76836B563652F50B3C0 /* CalendarScreen.swift */; };
+		B3246AB0105E12277766C473 /* ThreadDetailScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6157F3ADF16635D6732421BA /* ThreadDetailScreen.swift */; };
+		B41B6A99608A8D814ECD5CB4 /* MeetreeModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F4C3B838D174CD5D0E6739B /* MeetreeModels.swift */; };
+		B797D7C1344C697005583B0D /* ThreadDeckCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3740601A505534778E0A564C /* ThreadDeckCardView.swift */; };
+		B8A46CEFBB0B2DBDC1B0868A /* UpNextCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA1FC09CA529419E95E3D14 /* UpNextCardView.swift */; };
+		BC67027F738124ABF932DAA3 /* ActionItemsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA31CE58F43E80DDA5D90818 /* ActionItemsScreen.swift */; };
+		C402B7CF1041BF6CED41231A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6D81D738F2AC07F621A97D3D /* Assets.xcassets */; };
+		D8A629749C70D2643A6BDD97 /* Sheets.swift in Sources */ = {isa = PBXBuildFile; fileRef = A63CFADE622F3E4A0A5C3303 /* Sheets.swift */; };
+		D8AAFD8B9273685979ABD9C4 /* WatchScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B776C5FD4136E3588B04F695 /* WatchScreen.swift */; };
+		D8B2ED8491C91B9ADDD945E2 /* AmbientCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BB52573BF5E7640FD1B9B0B /* AmbientCanvas.swift */; };
+		E1DDA07A3ED79CC525B68870 /* MeetreeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 082AB7B2A5E545687C8C8A8C /* MeetreeStore.swift */; };
+		EFA503E5330997B0399339FF /* AvatarStack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 074E2A26096B411EA138C881 /* AvatarStack.swift */; };
+		F2A422F5412751644405C0A9 /* Tokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FA7476B796EE46D2753E5A3 /* Tokens.swift */; };
+		FF7C2FE926423AEE43C840FD /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 962E1CA32C411D840B035495 /* OnboardingView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		066A2977AE82AB0F512698C0 /* Meetree_IOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Meetree_IOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		074E2A26096B411EA138C881 /* AvatarStack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarStack.swift; sourceTree = "<group>"; };
+		082AB7B2A5E545687C8C8A8C /* MeetreeStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetreeStore.swift; sourceTree = "<group>"; };
+		267ED3A08BAC28F60E58D4D4 /* MinutesScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MinutesScreen.swift; sourceTree = "<group>"; };
+		3740601A505534778E0A564C /* ThreadDeckCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreadDeckCardView.swift; sourceTree = "<group>"; };
+		37AED89469C65082891619BC /* ChatScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatScreen.swift; sourceTree = "<group>"; };
+		3E7CA1C0299D7C7EDF93A67A /* MeetreeIOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetreeIOSApp.swift; sourceTree = "<group>"; };
+		5CA1FC09CA529419E95E3D14 /* UpNextCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpNextCardView.swift; sourceTree = "<group>"; };
+		6157F3ADF16635D6732421BA /* ThreadDetailScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreadDetailScreen.swift; sourceTree = "<group>"; };
+		6BB52573BF5E7640FD1B9B0B /* AmbientCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmbientCanvas.swift; sourceTree = "<group>"; };
+		6D81D738F2AC07F621A97D3D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		79EF7D7C7B666C29264534DD /* BriefingScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BriefingScreen.swift; sourceTree = "<group>"; };
+		8F4C3B838D174CD5D0E6739B /* MeetreeModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetreeModels.swift; sourceTree = "<group>"; };
+		8FA7476B796EE46D2753E5A3 /* Tokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tokens.swift; sourceTree = "<group>"; };
+		962E1CA32C411D840B035495 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		A04F50EBDDB2398405081810 /* RecordingScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingScreen.swift; sourceTree = "<group>"; };
+		A11B22C33D44E55F66001123 /* AnalyzingScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyzingScreen.swift; sourceTree = "<group>"; };
+		B11B22C33D44E55F66001123 /* MeetreeMascotView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetreeMascotView.swift; sourceTree = "<group>"; };
+		A63CFADE622F3E4A0A5C3303 /* Sheets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sheets.swift; sourceTree = "<group>"; };
+		AA31CE58F43E80DDA5D90818 /* ActionItemsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionItemsScreen.swift; sourceTree = "<group>"; };
+		B776C5FD4136E3588B04F695 /* WatchScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchScreen.swift; sourceTree = "<group>"; };
+		C4E9E528B4128AB0BE83212D /* AskBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AskBarView.swift; sourceTree = "<group>"; };
+		E450F76836B563652F50B3C0 /* CalendarScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarScreen.swift; sourceTree = "<group>"; };
+		E7001075A4C83B58D48714C2 /* ThreadsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreadsScreen.swift; sourceTree = "<group>"; };
+		F2C30B3BD2AF212FA9493823 /* ProfileScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileScreen.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0710F401AD03EDB26DC073CC /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				8F4C3B838D174CD5D0E6739B /* MeetreeModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		3079E1CA603D51662AE85CC0 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				3E7CA1C0299D7C7EDF93A67A /* MeetreeIOSApp.swift */,
+				97897CE9988F12AE9F4D9570 /* Components */,
+				E4048A4EF3DCC94AFEC1F32D /* Data */,
+				0710F401AD03EDB26DC073CC /* Models */,
+				9815F6E3EB98B38A3D943928 /* Screens */,
+				AB418777B8357FD589862E58 /* Theme */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		41868CC21FE1092A1FFFBC84 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				6D81D738F2AC07F621A97D3D /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		747D7263A6CE7DD164FD9E55 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				066A2977AE82AB0F512698C0 /* Meetree_IOS.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		97897CE9988F12AE9F4D9570 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				6BB52573BF5E7640FD1B9B0B /* AmbientCanvas.swift */,
+				C4E9E528B4128AB0BE83212D /* AskBarView.swift */,
+				B11B22C33D44E55F66001123 /* MeetreeMascotView.swift */,
+				074E2A26096B411EA138C881 /* AvatarStack.swift */,
+				A63CFADE622F3E4A0A5C3303 /* Sheets.swift */,
+				3740601A505534778E0A564C /* ThreadDeckCardView.swift */,
+				5CA1FC09CA529419E95E3D14 /* UpNextCardView.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		9815F6E3EB98B38A3D943928 /* Screens */ = {
+			isa = PBXGroup;
+			children = (
+				AA31CE58F43E80DDA5D90818 /* ActionItemsScreen.swift */,
+				A11B22C33D44E55F66001123 /* AnalyzingScreen.swift */,
+				79EF7D7C7B666C29264534DD /* BriefingScreen.swift */,
+				E450F76836B563652F50B3C0 /* CalendarScreen.swift */,
+				37AED89469C65082891619BC /* ChatScreen.swift */,
+				267ED3A08BAC28F60E58D4D4 /* MinutesScreen.swift */,
+				962E1CA32C411D840B035495 /* OnboardingView.swift */,
+				F2C30B3BD2AF212FA9493823 /* ProfileScreen.swift */,
+				A04F50EBDDB2398405081810 /* RecordingScreen.swift */,
+				6157F3ADF16635D6732421BA /* ThreadDetailScreen.swift */,
+				E7001075A4C83B58D48714C2 /* ThreadsScreen.swift */,
+				B776C5FD4136E3588B04F695 /* WatchScreen.swift */,
+			);
+			path = Screens;
+			sourceTree = "<group>";
+		};
+		AB418777B8357FD589862E58 /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				8FA7476B796EE46D2753E5A3 /* Tokens.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		B9C09F8F29D0664CBA7CA794 = {
+			isa = PBXGroup;
+			children = (
+				41868CC21FE1092A1FFFBC84 /* Resources */,
+				3079E1CA603D51662AE85CC0 /* Sources */,
+				747D7263A6CE7DD164FD9E55 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E4048A4EF3DCC94AFEC1F32D /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				082AB7B2A5E545687C8C8A8C /* MeetreeStore.swift */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		384906F9E1227EA108646AD7 /* Meetree_IOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7337F41F820ADA569CE36BFC /* Build configuration list for PBXNativeTarget "Meetree_IOS" */;
+			buildPhases = (
+				E2DD87259224CC937C97843F /* Sources */,
+				7636548E92128B07A09F98CD /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Meetree_IOS;
+			packageProductDependencies = (
+			);
+			productName = Meetree_IOS;
+			productReference = 066A2977AE82AB0F512698C0 /* Meetree_IOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		8DF83CDA0C643AC5267518FC /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					384906F9E1227EA108646AD7 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 1484969AF54CB456C5151F87 /* Build configuration list for PBXProject "Meetree_IOS" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = B9C09F8F29D0664CBA7CA794;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 747D7263A6CE7DD164FD9E55 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				384906F9E1227EA108646AD7 /* Meetree_IOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		7636548E92128B07A09F98CD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C402B7CF1041BF6CED41231A /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		E2DD87259224CC937C97843F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BC67027F738124ABF932DAA3 /* ActionItemsScreen.swift in Sources */,
+				D8B2ED8491C91B9ADDD945E2 /* AmbientCanvas.swift in Sources */,
+				8437847122DDF8798D91BE42 /* AskBarView.swift in Sources */,
+				EFA503E5330997B0399339FF /* AvatarStack.swift in Sources */,
+				56444D3DE55229C85BB60B94 /* BriefingScreen.swift in Sources */,
+				AAACDC3E4153251E2BC8080D /* CalendarScreen.swift in Sources */,
+				58EAC2CD5207BE73347D5758 /* ChatScreen.swift in Sources */,
+				9B42A03615909E775425CFDB /* MeetreeIOSApp.swift in Sources */,
+				B41B6A99608A8D814ECD5CB4 /* MeetreeModels.swift in Sources */,
+				E1DDA07A3ED79CC525B68870 /* MeetreeStore.swift in Sources */,
+				9B426B9729424DDECE2CD800 /* MinutesScreen.swift in Sources */,
+				FF7C2FE926423AEE43C840FD /* OnboardingView.swift in Sources */,
+				1C27D3567918CCF918509A23 /* ProfileScreen.swift in Sources */,
+				15B28D7F32F2BEA43F9F1447 /* RecordingScreen.swift in Sources */,
+				A11B22C33D44E55F66001122 /* AnalyzingScreen.swift in Sources */,
+				B11B22C33D44E55F66001122 /* MeetreeMascotView.swift in Sources */,
+				D8A629749C70D2643A6BDD97 /* Sheets.swift in Sources */,
+				B797D7C1344C697005583B0D /* ThreadDeckCardView.swift in Sources */,
+				B3246AB0105E12277766C473 /* ThreadDetailScreen.swift in Sources */,
+				1FBCE345E3941AFB1E5C3943 /* ThreadsScreen.swift in Sources */,
+				F2A422F5412751644405C0A9 /* Tokens.swift in Sources */,
+				B8A46CEFBB0B2DBDC1B0868A /* UpNextCardView.swift in Sources */,
+				D8AAFD8B9273685979ABD9C4 /* WatchScreen.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		5B4867A5E42DE65441026D39 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.meetree.ios;
+				PRODUCT_NAME = Meetree_IOS;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		75355FF602E1BA749D8C6058 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A5DCC211D4FBEC318EEFFDAF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.meetree.ios;
+				PRODUCT_NAME = Meetree_IOS;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A75CF271D10B0435DCE0E3A2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1484969AF54CB456C5151F87 /* Build configuration list for PBXProject "Meetree_IOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				75355FF602E1BA749D8C6058 /* Debug */,
+				A75CF271D10B0435DCE0E3A2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		7337F41F820ADA569CE36BFC /* Build configuration list for PBXNativeTarget "Meetree_IOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A5DCC211D4FBEC318EEFFDAF /* Debug */,
+				5B4867A5E42DE65441026D39 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 8DF83CDA0C643AC5267518FC /* Project object */;
+}
