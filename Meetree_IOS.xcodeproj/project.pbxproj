@@ -23,6 +23,7 @@
 		B41B6A99608A8D814ECD5CB4 /* MeetreeModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F4C3B838D174CD5D0E6739B /* MeetreeModels.swift */; };
 		B797D7C1344C697005583B0D /* ThreadDeckCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3740601A505534778E0A564C /* ThreadDeckCardView.swift */; };
 		B8A46CEFBB0B2DBDC1B0868A /* UpNextCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA1FC09CA529419E95E3D14 /* UpNextCardView.swift */; };
+		BAF465C730DCE3DD00A6499E /* Example:sahil.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAF465C630DCE3DD00A6499E /* Example:sahil.swift */; };
 		BC67027F738124ABF932DAA3 /* ActionItemsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA31CE58F43E80DDA5D90818 /* ActionItemsScreen.swift */; };
 		C402B7CF1041BF6CED41231A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6D81D738F2AC07F621A97D3D /* Assets.xcassets */; };
 		D8A629749C70D2643A6BDD97 /* Sheets.swift in Sources */ = {isa = PBXBuildFile; fileRef = A63CFADE622F3E4A0A5C3303 /* Sheets.swift */; };
@@ -57,6 +58,7 @@
 		AA31CE58F43E80DDA5D90818 /* ActionItemsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionItemsScreen.swift; sourceTree = "<group>"; };
 		B11B22C33D44E55F66001123 /* MeetreeMascotView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetreeMascotView.swift; sourceTree = "<group>"; };
 		B776C5FD4136E3588B04F695 /* WatchScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchScreen.swift; sourceTree = "<group>"; };
+		BAF465C630DCE3DD00A6499E /* Example:sahil.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Example:sahil.swift"; sourceTree = "<group>"; };
 		C4E9E528B4128AB0BE83212D /* AskBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AskBarView.swift; sourceTree = "<group>"; };
 		E450F76836B563652F50B3C0 /* CalendarScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarScreen.swift; sourceTree = "<group>"; };
 		E7001075A4C83B58D48714C2 /* ThreadsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreadsScreen.swift; sourceTree = "<group>"; };
@@ -119,6 +121,7 @@
 			isa = PBXGroup;
 			children = (
 				AA31CE58F43E80DDA5D90818 /* ActionItemsScreen.swift */,
+				BAF465C630DCE3DD00A6499E /* Example:sahil.swift */,
 				A11B22C33D44E55F66001123 /* AnalyzingScreen.swift */,
 				79EF7D7C7B666C29264534DD /* BriefingScreen.swift */,
 				E450F76836B563652F50B3C0 /* CalendarScreen.swift */,
@@ -235,6 +238,7 @@
 				8437847122DDF8798D91BE42 /* AskBarView.swift in Sources */,
 				EFA503E5330997B0399339FF /* AvatarStack.swift in Sources */,
 				56444D3DE55229C85BB60B94 /* BriefingScreen.swift in Sources */,
+				BAF465C730DCE3DD00A6499E /* Example:sahil.swift in Sources */,
 				AAACDC3E4153251E2BC8080D /* CalendarScreen.swift in Sources */,
 				58EAC2CD5207BE73347D5758 /* ChatScreen.swift in Sources */,
 				9B42A03615909E775425CFDB /* MeetreeIOSApp.swift in Sources */,
