@@ -5,7 +5,11 @@ struct NewMeetingSheetView: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var title = ""
+    @State private var agenda = ""
+    @State private var venue = ""
+    @State private var meetingDate = Date()
     @State private var selectedThreadId: String = ""
+    @State private var selectedDomain: String = "General"
     @State private var members: [String] = ["Aarav Sharma", "Priya Nair"]
 
     private var selectedThreadName: String {
@@ -19,14 +23,28 @@ struct NewMeetingSheetView: View {
 
                 ScrollView(showsIndicators: false) {
                     VStack(alignment: .leading, spacing: 16) {
-                        // Apple Notes-style borderless title
-                        TextField("Add meeting title", text: $title)
+                        // Airy Borderless Title
+                        TextField("Meeting title", text: $title)
                             .font(.title2.weight(.bold))
                             .foregroundStyle(EaseTokens.ink)
                             .padding(.horizontal, 4)
                             .padding(.top, 4)
 
-                        // Native iOS Grouped Card (Group & Participants via Contacts Picker)
+                        // Card 1: Agenda, Date & Time, Venue
+                        VStack(spacing: 0) {
+                            AgendaInputRow(agenda: $agenda)
+
+                            Divider().padding(.leading, 54)
+
+                            DateTimePickerRow(meetingDate: $meetingDate)
+
+                            Divider().padding(.leading, 54)
+
+                            VenuePickerRow(venue: $venue)
+                        }
+                        .easeCard(cornerRadius: 22)
+
+                        // Card 2: Link to, Domain & Participants (Participants layout unchanged)
                         VStack(spacing: 0) {
                             HStack(spacing: 12) {
                                 Image(systemName: "folder.fill")
@@ -81,6 +99,10 @@ struct NewMeetingSheetView: View {
 
                             Divider().padding(.leading, 54)
 
+                            DomainPickerRow(selectedDomain: $selectedDomain)
+
+                            Divider().padding(.leading, 54)
+
                             NavigationLink {
                                 ContactsPickerView(selectedMembers: $members)
                             } label: {
@@ -113,22 +135,57 @@ struct NewMeetingSheetView: View {
                         }
                         .easeCard(cornerRadius: 22)
 
-                        // Primary CTA: Start Meeting Now
-                        Button {
-                            let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
-                            dismiss()
-                            store.startRecording(title: trimmed.isEmpty ? "Live Meeting" : trimmed)
-                        } label: {
-                            Label("Start Meeting Now", systemImage: "mic.fill")
-                                .font(.subheadline.weight(.bold))
-                                .foregroundStyle(.white)
-                                .frame(maxWidth: .infinity)
-                                .frame(height: 50)
-                                .background(EaseTokens.coralBentoGradient)
-                                .clipShape(Capsule())
-                                .shadow(color: Color(hex: 0xFF622B, alpha: 0.24), radius: 10, x: 0, y: 4)
+                        // Balanced Side-by-Side CTAs: Start Now & Schedule
+                        HStack(spacing: 10) {
+                            Button {
+                                let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
+                                dismiss()
+                                store.startRecording(
+                                    title: trimmed.isEmpty ? "Live Meeting" : trimmed,
+                                    agenda: agenda,
+                                    venue: venue,
+                                    domain: selectedDomain,
+                                    threadId: selectedThreadId.isEmpty ? nil : selectedThreadId,
+                                    participants: members
+                                )
+                            } label: {
+                                Label("Start Now", systemImage: "mic.fill")
+                                    .font(.subheadline.weight(.bold))
+                                    .foregroundStyle(.white)
+                                    .frame(maxWidth: .infinity)
+                                    .frame(height: 50)
+                                    .background(EaseTokens.coralBentoGradient)
+                                    .clipShape(Capsule())
+                                    .shadow(color: Color(hex: 0xFF622B, alpha: 0.24), radius: 10, x: 0, y: 4)
+                            }
+                            .buttonStyle(.plain)
+
+                            Button {
+                                let key = dateKey(for: meetingDate)
+                                let timeStr = meetingDate.formatted(.dateTime.hour().minute())
+                                store.addScheduledMeeting(
+                                    title: title,
+                                    agenda: agenda,
+                                    venue: venue,
+                                    domain: selectedDomain,
+                                    dateKey: key,
+                                    time: timeStr,
+                                    threadId: selectedThreadId.isEmpty ? nil : selectedThreadId,
+                                    participants: members
+                                )
+                                store.selectedDateKey = key
+                                dismiss()
+                            } label: {
+                                Label("Schedule", systemImage: "calendar.badge.plus")
+                                    .font(.subheadline.weight(.bold))
+                                    .foregroundStyle(.white)
+                                    .frame(maxWidth: .infinity)
+                                    .frame(height: 50)
+                                    .background(EaseTokens.smokedPillGradient)
+                                    .clipShape(Capsule())
+                            }
+                            .buttonStyle(.plain)
                         }
-                        .buttonStyle(.plain)
 
                         // OR Divider
                         HStack(spacing: 12) {
@@ -155,7 +212,7 @@ struct NewMeetingSheetView: View {
                     .padding(.bottom, 24)
                 }
             }
-            .navigationTitle("New Meeting")
+            .navigationTitle("Plan a Meeting")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -175,6 +232,11 @@ struct NewMeetingSheetView: View {
             return "\(firstNames.joined(separator: ", ")) +\(members.count - 2)"
         }
         return firstNames.joined(separator: ", ")
+    }
+
+    private func dateKey(for date: Date) -> String {
+        let comps = Calendar.current.dateComponents([.year, .month, .day], from: date)
+        return MeetreeStore.keyOf(year: comps.year ?? 2026, month: comps.month ?? 12, day: comps.day ?? 1)
     }
 
     private func syncMembersForThread(_ threadId: String) {
@@ -542,45 +604,105 @@ struct AllActionItemsSheetView: View {
     @Environment(MeetreeStore.self) private var store
     @Environment(\.dismiss) private var dismiss
 
+    private var assignedToMeEntries: [MeetreeStore.ActionItemEntry] {
+        store.meetings.flatMap { m in
+            m.actionItems
+                .filter { $0.owner == store.profile.name }
+                .map { MeetreeStore.ActionItemEntry(item: $0, meetingId: m.id, meetingTitle: m.title) }
+        }
+    }
+
+    private var assignedByMeEntries: [MeetreeStore.ActionItemEntry] {
+        store.meetings.flatMap { m in
+            m.actionItems
+                .filter { $0.owner != store.profile.name }
+                .map { MeetreeStore.ActionItemEntry(item: $0, meetingId: m.id, meetingTitle: m.title) }
+        }
+    }
+
     var body: some View {
         NavigationStack {
-            List {
-                if store.openActionItems.isEmpty {
-                    Text("All caught up.")
-                        .font(.subheadline)
-                        .foregroundStyle(EaseTokens.inkSecondary)
-                } else {
-                    Section("Assigned to You") {
-                        ForEach(store.assignedToMeItems) { entry in
-                            SheetTaskRow(entry: entry) {
-                                store.toggleActionItem(id: entry.item.id)
+            ZStack {
+                AmbientCanvas()
+
+                ScrollView(showsIndicators: false) {
+                    VStack(alignment: .leading, spacing: 18) {
+                        if assignedToMeEntries.isEmpty && assignedByMeEntries.isEmpty {
+                            Text("All caught up.")
+                                .font(.subheadline)
+                                .foregroundStyle(EaseTokens.inkSecondary)
+                                .padding(16)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .easeCard()
+                        } else {
+                            if !assignedToMeEntries.isEmpty {
+                                SectionHeaderRow(title: "Assigned to me")
+                                VStack(spacing: 10) {
+                                    ForEach(assignedToMeEntries) { entry in
+                                        ActionItemCardView(
+                                            entry: entry,
+                                            isAssignedToMe: true,
+                                            onToggleDone: {
+                                                withAnimation(EaseTokens.springAnimation) {
+                                                    store.toggleActionItem(id: entry.item.id)
+                                                }
+                                            },
+                                            onNudge: {
+                                                store.nudgeOwner(entry.item.owner)
+                                            },
+                                            onViewDetails: {
+                                                dismiss()
+                                                store.push(.taskDetail(meetingId: entry.meetingId, actionId: entry.item.id))
+                                            }
+                                        )
+                                    }
+                                }
+                            }
+
+                            if !assignedByMeEntries.isEmpty {
+                                SectionHeaderRow(title: "Assigned by me")
+                                VStack(spacing: 10) {
+                                    ForEach(assignedByMeEntries) { entry in
+                                        ActionItemCardView(
+                                            entry: entry,
+                                            isAssignedToMe: false,
+                                            onToggleDone: {
+                                                withAnimation(EaseTokens.springAnimation) {
+                                                    store.toggleActionItem(id: entry.item.id)
+                                                }
+                                            },
+                                            onNudge: {
+                                                store.nudgeOwner(entry.item.owner)
+                                            },
+                                            onViewDetails: {
+                                                dismiss()
+                                                store.push(.taskDetail(meetingId: entry.meetingId, actionId: entry.item.id))
+                                            }
+                                        )
+                                    }
+                                }
                             }
                         }
-                    }
 
-                    Section("Assigned by You") {
-                        ForEach(store.assignedByMeItems) { entry in
-                            SheetTaskRow(entry: entry, showOwner: true) {
-                                store.toggleActionItem(id: entry.item.id)
-                            }
+                        Button {
+                            dismiss()
+                            store.push(.actionItems(meetingId: nil))
+                        } label: {
+                            Label("Open Full Action Items", systemImage: "checklist")
+                                .font(.subheadline.weight(.bold))
+                                .foregroundStyle(.white)
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 50)
+                                .background(EaseTokens.ink)
+                                .clipShape(Capsule())
                         }
+                        .buttonStyle(.plain)
                     }
-                }
-
-                Section {
-                    Button {
-                        dismiss()
-                        store.push(.actionItems(meetingId: nil))
-                    } label: {
-                        Label("Reassign Owners & Filter All", systemImage: "person.2.badge.gearshape")
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(EaseTokens.coralDeep)
-                    }
+                    .padding(.horizontal, 16)
+                    .padding(.top, 10)
+                    .padding(.bottom, 24)
                 }
             }
-            .listStyle(.insetGrouped)
-            .scrollContentBackground(.hidden)
-            .background(EaseTokens.bg)
             .navigationTitle("All Action Items")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -596,59 +718,6 @@ struct AllActionItemsSheetView: View {
     }
 }
 
-private struct SheetTaskRow: View {
-    let entry: MeetreeStore.ActionItemEntry
-    var showOwner: Bool = false
-    let onDone: () -> Void
-
-    var body: some View {
-        HStack(alignment: .center, spacing: 12) {
-            VStack(alignment: .leading, spacing: 5) {
-                HStack(spacing: 6) {
-                    if entry.item.important {
-                        Label("Important", systemImage: "flame.fill")
-                            .font(.caption2.weight(.bold))
-                            .foregroundStyle(EaseTokens.coralDeep)
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 3)
-                            .background(EaseTokens.coralSoft)
-                            .clipShape(Capsule())
-                    }
-                    if showOwner {
-                        Label(entry.item.owner, systemImage: "person.fill")
-                            .font(.caption2.weight(.semibold))
-                            .foregroundStyle(EaseTokens.lilacDeep)
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 3)
-                            .background(EaseTokens.lilacSoft)
-                            .clipShape(Capsule())
-                    }
-                }
-
-                Text(entry.item.text)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(EaseTokens.ink)
-
-                Text(entry.meetingTitle)
-                    .font(.caption)
-                    .foregroundStyle(EaseTokens.inkSecondary)
-            }
-
-            Spacer()
-
-            Button("Done", action: onDone)
-                .font(.caption.weight(.bold))
-                .foregroundStyle(EaseTokens.ink)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 7)
-                .background(EaseTokens.surfaceMuted)
-                .clipShape(Capsule())
-                .buttonStyle(.plain)
-        }
-        .padding(.vertical, 4)
-    }
-}
-
 struct QuickScheduleSheetView: View {
     @Environment(MeetreeStore.self) private var store
     @Environment(\.dismiss) private var dismiss
@@ -658,9 +727,12 @@ struct QuickScheduleSheetView: View {
     var onSaved: (() -> Void)? = nil
 
     @State private var title: String = ""
+    @State private var agenda: String = ""
+    @State private var venue: String = ""
     @State private var meetingDate: Date = Date()
     @State private var durationMinutes: Int = 60
     @State private var selectedThreadId: String = ""
+    @State private var selectedDomain: String = "General"
     @State private var members: [String] = ["Aarav Sharma", "Priya Nair"]
     @State private var didLoadInitial = false
 
@@ -697,49 +769,27 @@ struct QuickScheduleSheetView: View {
 
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 16) {
-                        TextField("Add meeting title", text: $title)
+                        TextField("Meeting title", text: $title)
                             .font(.title2.weight(.bold))
                             .foregroundStyle(EaseTokens.ink)
                             .padding(.horizontal, 4)
                             .padding(.top, 4)
 
-                        // Date & Time Card (Duration removed)
+                        // Card 1: Agenda, Date & Time, Venue
                         VStack(spacing: 0) {
-                            HStack(spacing: 12) {
-                                Image(systemName: "calendar")
-                                    .font(.system(size: 13, weight: .semibold))
-                                    .foregroundStyle(EaseTokens.coralDeep)
-                                    .frame(width: 28, height: 28)
-                                    .background(EaseTokens.coralSoft)
-                                    .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
-
-                                DatePicker("Date", selection: $meetingDate, displayedComponents: .date)
-                                    .font(.subheadline.weight(.medium))
-                                    .tint(EaseTokens.coralDeep)
-                            }
-                            .padding(.horizontal, 14)
-                            .padding(.vertical, 10)
+                            AgendaInputRow(agenda: $agenda)
 
                             Divider().padding(.leading, 54)
 
-                            HStack(spacing: 12) {
-                                Image(systemName: "clock")
-                                    .font(.system(size: 13, weight: .semibold))
-                                    .foregroundStyle(EaseTokens.amber)
-                                    .frame(width: 28, height: 28)
-                                    .background(EaseTokens.amberSoft)
-                                    .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
+                            DateTimePickerRow(meetingDate: $meetingDate)
 
-                                DatePicker("Time", selection: $meetingDate, displayedComponents: .hourAndMinute)
-                                    .font(.subheadline.weight(.medium))
-                                    .tint(EaseTokens.coralDeep)
-                            }
-                            .padding(.horizontal, 14)
-                            .padding(.vertical, 10)
+                            Divider().padding(.leading, 54)
+
+                            VenuePickerRow(venue: $venue)
                         }
                         .easeCard(cornerRadius: 22)
 
-                        // Group & Participants Card
+                        // Card 2: Link to, Domain & Participants (Participants layout unchanged)
                         VStack(spacing: 0) {
                             HStack(spacing: 12) {
                                 Image(systemName: "folder.fill")
@@ -792,6 +842,10 @@ struct QuickScheduleSheetView: View {
 
                             Divider().padding(.leading, 54)
 
+                            DomainPickerRow(selectedDomain: $selectedDomain)
+
+                            Divider().padding(.leading, 54)
+
                             NavigationLink {
                                 ContactsPickerView(selectedMembers: $members)
                             } label: {
@@ -824,7 +878,7 @@ struct QuickScheduleSheetView: View {
                         }
                         .easeCard(cornerRadius: 22)
 
-                        // Primary CTA: Schedule New Meeting / Reschedule Meeting
+                        // Primary CTA: Plan a Meeting / Reschedule Meeting
                         Button {
                             let key = dateKey(for: meetingDate)
                             let timeStr = meetingDate.formatted(.dateTime.hour().minute())
@@ -834,6 +888,9 @@ struct QuickScheduleSheetView: View {
                                 store.rescheduleMeeting(
                                     id: existing.id,
                                     title: title,
+                                    agenda: agenda,
+                                    venue: venue,
+                                    domain: selectedDomain,
                                     dateKey: key,
                                     time: timeStr,
                                     durationMinutes: durationMinutes,
@@ -843,6 +900,9 @@ struct QuickScheduleSheetView: View {
                             } else {
                                 store.addScheduledMeeting(
                                     title: title,
+                                    agenda: agenda,
+                                    venue: venue,
+                                    domain: selectedDomain,
                                     dateKey: key,
                                     time: timeStr,
                                     durationMinutes: durationMinutes,
@@ -858,7 +918,7 @@ struct QuickScheduleSheetView: View {
                             }
                         } label: {
                             Label(
-                                isRescheduling ? "Reschedule Meeting" : "Schedule New Meeting",
+                                isRescheduling ? "Reschedule Meeting" : "Plan a Meeting",
                                 systemImage: "calendar.badge.plus"
                             )
                             .font(.subheadline.weight(.bold))
@@ -925,14 +985,17 @@ struct QuickScheduleSheetView: View {
                     .padding(.bottom, 24)
             }
         }
-        .navigationTitle(isRescheduling ? "Reschedule Meeting" : "Schedule Meeting")
+        .navigationTitle(isRescheduling ? "Reschedule Meeting" : "Plan a Meeting")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             if !didLoadInitial, let existing = reschedulingMeeting {
                 didLoadInitial = true
                 title = existing.title
+                agenda = existing.agenda
+                venue = existing.venue
                 durationMinutes = existing.durationMinutes
                 selectedThreadId = existing.threadId ?? ""
+                selectedDomain = existing.domain
                 members = existing.participants.isEmpty ? [store.profile.name] : existing.participants
             }
         }
@@ -958,8 +1021,11 @@ private struct RescheduleMergedView: View {
     let onSaved: () -> Void
 
     @State private var selectedMeetingId: String = ""
+    @State private var agenda: String = ""
+    @State private var venue: String = ""
     @State private var meetingDate: Date = Date()
     @State private var selectedThreadId: String = ""
+    @State private var selectedDomain: String = "General"
     @State private var members: [String] = ["Aarav Sharma", "Priya Nair"]
     @State private var didInit = false
 
@@ -1067,8 +1133,12 @@ private struct RescheduleMergedView: View {
                     }
                     .easeCard(cornerRadius: 22)
 
-                    // Link to & Participants
+                    // Venue, Link to, Domain & Participants
                     VStack(spacing: 0) {
+                        VenuePickerRow(venue: $venue)
+
+                        Divider().padding(.leading, 54)
+
                         HStack(spacing: 12) {
                             Image(systemName: "folder.fill")
                                 .font(.system(size: 13, weight: .semibold))
@@ -1120,6 +1190,10 @@ private struct RescheduleMergedView: View {
 
                         Divider().padding(.leading, 54)
 
+                        DomainPickerRow(selectedDomain: $selectedDomain)
+
+                        Divider().padding(.leading, 54)
+
                         NavigationLink {
                             ContactsPickerView(selectedMembers: $members)
                         } label: {
@@ -1152,6 +1226,21 @@ private struct RescheduleMergedView: View {
                     }
                     .easeCard(cornerRadius: 22)
 
+                    // Agenda Input Card
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("Agenda")
+                            .font(.caption.weight(.bold))
+                            .foregroundStyle(EaseTokens.inkSecondary)
+                            .textCase(.uppercase)
+                            .tracking(0.5)
+                        TextField("Add agenda (topics, goals…)", text: $agenda, axis: .vertical)
+                            .font(.subheadline)
+                            .foregroundStyle(EaseTokens.ink)
+                            .lineLimit(2...4)
+                    }
+                    .padding(14)
+                    .easeCard(cornerRadius: 22)
+
                     Button {
                         guard let target = selectedMeeting else { return }
                         let key = keyForDate(meetingDate)
@@ -1160,6 +1249,9 @@ private struct RescheduleMergedView: View {
                         store.rescheduleMeeting(
                             id: target.id,
                             title: target.title,
+                            agenda: agenda,
+                            venue: venue,
+                            domain: selectedDomain,
                             dateKey: key,
                             time: timeStr,
                             durationMinutes: target.durationMinutes,
@@ -1197,13 +1289,147 @@ private struct RescheduleMergedView: View {
 
     private func loadMeeting(_ item: ScheduledMeeting) {
         selectedMeetingId = item.id
+        agenda = item.agenda
+        venue = item.venue
         selectedThreadId = item.threadId ?? ""
+        selectedDomain = item.domain
         members = item.participants.isEmpty ? [store.profile.name] : item.participants
     }
 
     private func keyForDate(_ date: Date) -> String {
         let comps = Calendar.current.dateComponents([.year, .month, .day], from: date)
         return MeetreeStore.keyOf(year: comps.year ?? 2026, month: comps.month ?? 12, day: comps.day ?? 1)
+    }
+}
+
+private struct AgendaInputRow: View {
+    @Binding var agenda: String
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 12) {
+            Image(systemName: "list.bullet.rectangle.portrait.fill")
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(EaseTokens.coralDeep)
+                .frame(width: 28, height: 28)
+                .background(EaseTokens.coralSoft)
+                .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
+                .padding(.top, 2)
+
+            TextField("What do you plan to cover? (optional)", text: $agenda, axis: .vertical)
+                .font(.subheadline)
+                .foregroundStyle(EaseTokens.ink)
+                .lineLimit(1...4)
+                .padding(.top, 4)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 11)
+    }
+}
+
+private struct DateTimePickerRow: View {
+    @Binding var meetingDate: Date
+
+    var body: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "calendar")
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(EaseTokens.coralDeep)
+                .frame(width: 28, height: 28)
+                .background(EaseTokens.coralSoft)
+                .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
+
+            Text("When")
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(EaseTokens.ink)
+                .lineLimit(1)
+                .fixedSize(horizontal: true, vertical: false)
+
+            Spacer(minLength: 4)
+
+            DatePicker(
+                "When",
+                selection: $meetingDate,
+                displayedComponents: [.date, .hourAndMinute]
+            )
+            .labelsHidden()
+            .fixedSize(horizontal: true, vertical: false)
+            .tint(EaseTokens.coralDeep)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 9)
+    }
+}
+
+private struct VenuePickerRow: View {
+    @Binding var venue: String
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Image(systemName: "mappin.and.ellipse")
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(EaseTokens.amber)
+                .frame(width: 28, height: 28)
+                .background(EaseTokens.amberSoft)
+                .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
+
+            Text("Venue")
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(EaseTokens.ink)
+                .lineLimit(1)
+                .fixedSize(horizontal: true, vertical: false)
+
+            TextField("Location or room (optional)", text: $venue)
+                .font(.subheadline)
+                .foregroundStyle(EaseTokens.ink)
+                .multilineTextAlignment(.trailing)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
+    }
+}
+
+private struct DomainPickerRow: View {
+    @Binding var selectedDomain: String
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Image(systemName: "tag.fill")
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(EaseTokens.coralDeep)
+                .frame(width: 28, height: 28)
+                .background(EaseTokens.coralSoft)
+                .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
+
+            Text("Domain")
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(EaseTokens.ink)
+
+            Spacer()
+
+            Menu {
+                ForEach(MeetreeStore.domains, id: \.self) { domain in
+                    Button {
+                        selectedDomain = domain
+                    } label: {
+                        if selectedDomain == domain {
+                            Label(domain, systemImage: "checkmark")
+                        } else {
+                            Text(domain)
+                        }
+                    }
+                }
+            } label: {
+                HStack(spacing: 4) {
+                    Text(selectedDomain)
+                        .font(.subheadline.weight(.medium))
+                    Image(systemName: "chevron.up.chevron.down")
+                        .font(.caption2.weight(.semibold))
+                }
+                .foregroundStyle(EaseTokens.inkSecondary)
+            }
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
     }
 }
 
@@ -1220,7 +1446,7 @@ struct ScheduledMeetingDetailSheet: View {
 
                 ScrollView(showsIndicators: false) {
                     VStack(alignment: .leading, spacing: 16) {
-                        // Borderless Title (matching New Meeting sheet)
+                        // Editorial Title (matching Plan a Meeting sheet)
                         Text(meeting.title)
                             .font(.title2.weight(.bold))
                             .foregroundStyle(EaseTokens.ink)
@@ -1257,6 +1483,28 @@ struct ScheduledMeetingDetailSheet: View {
                                 value: "\(meeting.durationMinutes) min"
                             )
 
+                            Divider().padding(.leading, 54)
+
+                            detailRow(
+                                icon: "tag.fill",
+                                iconBg: EaseTokens.coralSoft,
+                                iconColor: EaseTokens.coralDeep,
+                                label: "Domain",
+                                value: meeting.domain
+                            )
+
+                            if !meeting.venue.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                                Divider().padding(.leading, 54)
+
+                                detailRow(
+                                    icon: "mappin.and.ellipse",
+                                    iconBg: EaseTokens.amberSoft,
+                                    iconColor: EaseTokens.amber,
+                                    label: "Venue",
+                                    value: meeting.venue
+                                )
+                            }
+
                             if !meeting.participants.isEmpty {
                                 Divider().padding(.leading, 54)
 
@@ -1286,7 +1534,24 @@ struct ScheduledMeetingDetailSheet: View {
                         }
                         .easeCard(cornerRadius: 22)
 
-                        // Primary CTA: Start Meeting Now (matching New Meeting sheet)
+                        if !meeting.agenda.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                            VStack(alignment: .leading, spacing: 6) {
+                                Text("Agenda")
+                                    .font(.caption.weight(.bold))
+                                    .foregroundStyle(EaseTokens.inkSecondary)
+                                    .textCase(.uppercase)
+                                    .tracking(0.5)
+                                Text(meeting.agenda)
+                                    .font(.subheadline)
+                                    .foregroundStyle(EaseTokens.ink)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(14)
+                            .easeCard(cornerRadius: 22)
+                        }
+
+                        // Primary CTA: Start Meeting Now (matching Plan a Meeting sheet)
                         Button {
                             dismiss()
                             store.startScheduled(meeting.id)
@@ -1393,7 +1658,7 @@ struct ScheduledMeetingDetailSheet: View {
     }
 }
 
-#Preview("New Meeting Sheet") {
+#Preview("Plan a Meeting Sheet") {
     NewMeetingSheetView()
         .environment(MeetreeStore())
 }

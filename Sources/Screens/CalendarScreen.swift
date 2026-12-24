@@ -240,7 +240,7 @@ struct CalendarScreen: View {
                         Text("·")
                             .foregroundStyle(EaseTokens.inkTertiary)
 
-                        Text("Scheduled by \(meeting.organizer)")
+                        Text(meeting.venue.isEmpty ? "Scheduled by \(meeting.organizer)" : meeting.venue)
                             .font(.caption)
                             .foregroundStyle(EaseTokens.inkSecondary)
                             .lineLimit(1)

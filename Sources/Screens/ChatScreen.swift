@@ -215,7 +215,7 @@ struct ChatScreen: View {
                         Label("Bot Settings", systemImage: "slider.horizontal.3")
                     }
                 } label: {
-                    Image(systemName: "ellipsis.circle")
+                    Image(systemName: "ellipsis")
                         .font(.body.weight(.semibold))
                 }
                 .foregroundStyle(EaseTokens.ink)

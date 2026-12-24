@@ -19,15 +19,23 @@ struct BriefingScreen: View {
     }
 
     private var assignedToMe: [MeetreeStore.ActionItemEntry] {
-        store.assignedToMeItems.filter { $0.item.important && !$0.item.done }
+        store.meetings.flatMap { m in
+            m.actionItems
+                .filter { $0.important && $0.owner == store.profile.name }
+                .map { MeetreeStore.ActionItemEntry(item: $0, meetingId: m.id, meetingTitle: m.title) }
+        }
     }
 
     private var assignedByMe: [MeetreeStore.ActionItemEntry] {
-        store.assignedByMeItems.filter { $0.item.important && !$0.item.done }
+        store.meetings.flatMap { m in
+            m.actionItems
+                .filter { $0.important && $0.owner != store.profile.name }
+                .map { MeetreeStore.ActionItemEntry(item: $0, meetingId: m.id, meetingTitle: m.title) }
+        }
     }
 
     private var totalImportantOpenCount: Int {
-        assignedToMe.count + assignedByMe.count
+        assignedToMe.filter { !$0.item.done }.count + assignedByMe.filter { !$0.item.done }.count
     }
 
     private var totalTasksCount: Int {
@@ -138,7 +146,7 @@ struct BriefingScreen: View {
 
                                     Spacer()
 
-                                    Text("New\nmeeting")
+                                    Text("Plan a\nmeeting")
                                         .font(.title3.weight(.heavy))
                                         .tracking(-0.5)
                                         .lineSpacing(1)
@@ -169,7 +177,7 @@ struct BriefingScreen: View {
                             } label: {
                                 VStack(alignment: .leading) {
                                     HStack {
-                                        Text("\(completedTasksCount) out of \(totalTasksCount) done")
+                                        Text("\(openItems.count) open")
                                             .font(.caption.weight(.semibold))
                                             .foregroundStyle(EaseTokens.ink)
                                             .padding(.horizontal, 9)
@@ -181,16 +189,18 @@ struct BriefingScreen: View {
 
                                         ZStack {
                                             Circle()
-                                                .stroke(Color(hex: 0x111111, alpha: 0.10), lineWidth: 3)
+                                                .fill(Color.white.opacity(0.84))
                                             Circle()
-                                                .trim(from: 0, to: completionProgress)
-                                                .stroke(EaseTokens.lilacDeep, style: StrokeStyle(lineWidth: 3, lineCap: .round))
+                                                .stroke(Color(hex: 0x111111, alpha: 0.08), lineWidth: 2.5)
+                                            Circle()
+                                                .trim(from: 0, to: max(0.06, completionProgress))
+                                                .stroke(EaseTokens.lilacDeep, style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
                                                 .rotationEffect(.degrees(-90))
                                             Image(systemName: "checklist")
-                                                .font(.system(size: 9, weight: .bold))
+                                                .font(.system(size: 11, weight: .bold))
                                                 .foregroundStyle(EaseTokens.lilacDeep)
                                         }
-                                        .frame(width: 24, height: 24)
+                                        .frame(width: 28, height: 28)
                                         .animation(EaseTokens.springAnimation, value: completionProgress)
                                     }
 
@@ -267,8 +277,12 @@ struct BriefingScreen: View {
                         .padding(.bottom, 20)
                     }
 
-                    // Needs Attention (Priority-only important & incomplete tasks)
-                    SectionHeaderRow(title: "Needs attention")
+                    // Important Tasks (Priority-only important & incomplete tasks)
+                    SectionHeaderRow(
+                        title: "Important tasks",
+                        trailingText: totalImportantOpenCount > 0 ? "\(totalImportantOpenCount) open" : nil,
+                        trailingColor: EaseTokens.coralDeep
+                    )
 
                     Picker("Task Assignment", selection: $taskSegment) {
                         ForEach(TaskSegment.allCases, id: \.self) { segment in
@@ -290,6 +304,9 @@ struct BriefingScreen: View {
                             },
                             onNudge: { owner in
                                 store.nudgeOwner(owner)
+                            },
+                            onViewDetails: { entry in
+                                store.push(.taskDetail(meetingId: entry.meetingId, actionId: entry.item.id))
                             }
                         )
                         .padding(.bottom, 20)
@@ -305,62 +322,73 @@ struct BriefingScreen: View {
                             },
                             onNudge: { owner in
                                 store.nudgeOwner(owner)
+                            },
+                            onViewDetails: { entry in
+                                store.push(.taskDetail(meetingId: entry.meetingId, actionId: entry.item.id))
                             }
                         )
                         .padding(.bottom, 20)
                     }
 
-                    // What Changed (Fuller lilac-tinted cards, tap card to open; no Open button)
+                    // What Changed (Haptic-inspired clean white cards with vivid squircle icon tiles)
                     SectionHeaderRow(title: "What changed", showsChevron: true) {
                         store.push(.threads)
                     }
 
-                    VStack(spacing: 10) {
-                        ForEach(store.changes) { change in
-                            let meetingTitle = store.meeting(for: change.meetingId)?.title ?? "Meeting"
+                    VStack(spacing: 12) {
+                        ForEach(Array(store.changes.enumerated()), id: \.element.id) { idx, change in
+                            let meeting = store.meeting(for: change.meetingId)
+                            let meetingTitle = meeting?.title ?? "Meeting"
+                            let isFirst = idx.isMultiple(of: 2)
+                            let tileColor = isFirst ? EaseTokens.coral : EaseTokens.lilacDeep
+                            let categoryLabel = isFirst ? "FLOW UPDATED" : "TERMS REVISED"
+                            let iconName = isFirst ? "arrow.triangle.2.circlepath" : "chart.line.uptrend.xyaxis"
+
                             Button {
                                 store.push(.minutes(meetingId: change.meetingId))
                             } label: {
-                                VStack(alignment: .leading, spacing: 8) {
-                                    HStack(alignment: .center) {
-                                        Text(meetingTitle)
-                                            .font(.subheadline.weight(.bold))
-                                            .foregroundStyle(EaseTokens.ink)
-                                            .lineLimit(1)
+                                VStack(alignment: .leading, spacing: 12) {
+                                    HStack(alignment: .center, spacing: 12) {
+                                        Image(systemName: iconName)
+                                            .font(.system(size: 16, weight: .bold))
+                                            .foregroundStyle(.white)
+                                            .frame(width: 40, height: 40)
+                                            .background(tileColor)
+                                            .clipShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
 
-                                        Spacer(minLength: 8)
+                                        VStack(alignment: .leading, spacing: 2) {
+                                            Text(categoryLabel)
+                                                .font(.system(size: 10, weight: .bold))
+                                                .tracking(0.6)
+                                                .foregroundStyle(tileColor)
+
+                                            Text(meetingTitle)
+                                                .font(.subheadline.weight(.bold))
+                                                .foregroundStyle(EaseTokens.ink)
+                                                .lineLimit(1)
+                                        }
+
+                                        Spacer(minLength: 6)
 
                                         Text(change.time)
                                             .font(.caption2.weight(.semibold))
                                             .foregroundStyle(EaseTokens.inkSecondary)
                                             .padding(.horizontal, 9)
                                             .padding(.vertical, 4)
-                                            .background(Color(hex: 0xEDE5F6))
+                                            .background(EaseTokens.surfaceMuted)
                                             .clipShape(Capsule())
                                     }
 
                                     Text(change.text)
-                                        .font(.footnote.weight(.regular))
-                                        .foregroundStyle(EaseTokens.inkSecondary)
+                                        .font(.subheadline)
+                                        .foregroundStyle(EaseTokens.ink.opacity(0.86))
                                         .multilineTextAlignment(.leading)
-                                        .lineSpacing(2.5)
+                                        .lineSpacing(3)
                                         .fixedSize(horizontal: false, vertical: true)
                                 }
                                 .padding(16)
                                 .frame(maxWidth: .infinity, alignment: .leading)
-                                .background(
-                                    LinearGradient(
-                                        colors: [Color(hex: 0xFAF6FE), Color(hex: 0xFFF6F3)],
-                                        startPoint: .topLeading,
-                                        endPoint: .bottomTrailing
-                                    )
-                                )
-                                .clipShape(RoundedRectangle(cornerRadius: EaseTokens.radiusCard, style: .continuous))
-                                .overlay(
-                                    RoundedRectangle(cornerRadius: EaseTokens.radiusCard, style: .continuous)
-                                        .stroke(EaseTokens.lilacDeep.opacity(0.14), lineWidth: 1)
-                                )
-                                .shadow(color: Color(hex: 0x9A55CF, alpha: 0.05), radius: 8, x: 0, y: 2)
+                                .easeCard(cornerRadius: 22)
                                 .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
@@ -404,6 +432,7 @@ private struct TaskGroupCard: View {
     let mode: Mode
     let onDone: (String) -> Void
     let onNudge: (String) -> Void
+    let onViewDetails: (MeetreeStore.ActionItemEntry) -> Void
 
     var body: some View {
         VStack(spacing: 10) {
@@ -419,97 +448,13 @@ private struct TaskGroupCard: View {
                 .easeCard()
             } else {
                 ForEach(entries) { entry in
-                    VStack(alignment: .leading, spacing: 10) {
-                        HStack(alignment: .center, spacing: 6) {
-                            Text(entry.meetingTitle)
-                                .font(.caption2.weight(.semibold))
-                                .foregroundStyle(EaseTokens.inkSecondary)
-                                .lineLimit(1)
-
-                            Spacer(minLength: 8)
-
-                            if let due = entry.item.dueLabel, !due.isEmpty {
-                                Text(due)
-                                    .font(.caption2.weight(.bold))
-                                    .foregroundStyle(.white)
-                                    .padding(.horizontal, 10)
-                                    .padding(.vertical, 4)
-                                    .background(Color(hex: 0xB82824))
-                                    .clipShape(Capsule())
-                            }
-                        }
-
-                        HStack(alignment: .center, spacing: 12) {
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text(entry.item.text)
-                                    .font(.subheadline.weight(.semibold))
-                                    .foregroundStyle(EaseTokens.ink)
-                                    .lineSpacing(2)
-                                    .fixedSize(horizontal: false, vertical: true)
-
-                                HStack(spacing: 4) {
-                                    Text(mode == .assignedToYou ? "Assigned by" : "Assigned to")
-                                        .font(.caption2.weight(.medium))
-                                        .foregroundStyle(EaseTokens.inkSecondary)
-                                    Text(mode == .assignedToYou ? entry.item.assignedBy : entry.item.owner)
-                                        .font(.caption2.weight(.semibold))
-                                        .foregroundStyle(EaseTokens.lilacDeep)
-                                }
-                            }
-
-                            Spacer(minLength: 6)
-
-                            if mode == .assignedToYou {
-                                Button {
-                                    onDone(entry.item.id)
-                                } label: {
-                                    Text("Done")
-                                        .font(.caption.weight(.semibold))
-                                        .foregroundStyle(Color(hex: 0x2E5C42))
-                                        .padding(.horizontal, 14)
-                                        .frame(minWidth: 68)
-                                        .frame(height: 32)
-                                        .background(Color(hex: 0xD8E8DF))
-                                        .clipShape(Capsule())
-                                        .frame(minHeight: 44)
-                                        .contentShape(Rectangle())
-                                }
-                                .buttonStyle(.plain)
-                                .accessibilityLabel("Mark \(entry.item.text) as done")
-                            } else {
-                                Button {
-                                    onNudge(entry.item.owner)
-                                } label: {
-                                    Text("Nudge")
-                                        .font(.caption.weight(.semibold))
-                                        .foregroundStyle(EaseTokens.lilacDeep)
-                                        .padding(.horizontal, 14)
-                                        .frame(minWidth: 68)
-                                        .frame(height: 32)
-                                        .background(Color(hex: 0xEAE3F2))
-                                        .clipShape(Capsule())
-                                        .frame(minHeight: 44)
-                                        .contentShape(Rectangle())
-                                }
-                                .buttonStyle(.plain)
-                                .accessibilityLabel("Nudge \(entry.item.owner)")
-                            }
-                        }
-                    }
-                    .padding(14)
-                    .background(
-                        LinearGradient(
-                            colors: [Color(hex: 0xFAF6FE), Color(hex: 0xFFF6F3)],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
+                    ActionItemCardView(
+                        entry: entry,
+                        isAssignedToMe: mode == .assignedToYou,
+                        onToggleDone: { onDone(entry.item.id) },
+                        onNudge: { onNudge(entry.item.owner) },
+                        onViewDetails: { onViewDetails(entry) }
                     )
-                    .clipShape(RoundedRectangle(cornerRadius: EaseTokens.radiusCard, style: .continuous))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: EaseTokens.radiusCard, style: .continuous)
-                            .stroke(EaseTokens.lilacDeep.opacity(0.14), lineWidth: 1)
-                    )
-                    .shadow(color: Color(hex: 0x9A55CF, alpha: 0.05), radius: 8, x: 0, y: 2)
                 }
             }
         }

@@ -27,6 +27,8 @@ struct MeetreeIOSApp: App {
                                     MinutesScreen(meetingId: meetingId)
                                 case let .actionItems(meetingId):
                                     ActionItemsScreen(meetingId: meetingId)
+                                case let .taskDetail(meetingId, actionId):
+                                    TaskDetailScreen(meetingId: meetingId, actionId: actionId)
                                 case .chat:
                                     ChatScreen()
                                 case .profile:
