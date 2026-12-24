@@ -10,6 +10,7 @@
 		15B28D7F32F2BEA43F9F1447 /* RecordingScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A04F50EBDDB2398405081810 /* RecordingScreen.swift */; };
 		1C27D3567918CCF918509A23 /* ProfileScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2C30B3BD2AF212FA9493823 /* ProfileScreen.swift */; };
 		1FBCE345E3941AFB1E5C3943 /* ThreadsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7001075A4C83B58D48714C2 /* ThreadsScreen.swift */; };
+		539B085330DCE3E000B6B867 /* exmaple_sneha.swift in Sources */ = {isa = PBXBuildFile; fileRef = 539B085230DCE3E000B6B867 /* exmaple_sneha.swift */; };
 		56444D3DE55229C85BB60B94 /* BriefingScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79EF7D7C7B666C29264534DD /* BriefingScreen.swift */; };
 		58EAC2CD5207BE73347D5758 /* ChatScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37AED89469C65082891619BC /* ChatScreen.swift */; };
 		8437847122DDF8798D91BE42 /* AskBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4E9E528B4128AB0BE83212D /* AskBarView.swift */; };
@@ -41,6 +42,7 @@
 		3740601A505534778E0A564C /* ThreadDeckCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreadDeckCardView.swift; sourceTree = "<group>"; };
 		37AED89469C65082891619BC /* ChatScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatScreen.swift; sourceTree = "<group>"; };
 		3E7CA1C0299D7C7EDF93A67A /* MeetreeIOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetreeIOSApp.swift; sourceTree = "<group>"; };
+		539B085230DCE3E000B6B867 /* exmaple_sneha.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = exmaple_sneha.swift; sourceTree = "<group>"; };
 		5CA1FC09CA529419E95E3D14 /* UpNextCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpNextCardView.swift; sourceTree = "<group>"; };
 		6157F3ADF16635D6732421BA /* ThreadDetailScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreadDetailScreen.swift; sourceTree = "<group>"; };
 		6BB52573BF5E7640FD1B9B0B /* AmbientCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmbientCanvas.swift; sourceTree = "<group>"; };
@@ -128,6 +130,7 @@
 				6157F3ADF16635D6732421BA /* ThreadDetailScreen.swift */,
 				E7001075A4C83B58D48714C2 /* ThreadsScreen.swift */,
 				B776C5FD4136E3588B04F695 /* WatchScreen.swift */,
+				539B085230DCE3E000B6B867 /* exmaple_sneha.swift */,
 			);
 			path = Screens;
 			sourceTree = "<group>";
@@ -235,6 +238,7 @@
 				AAACDC3E4153251E2BC8080D /* CalendarScreen.swift in Sources */,
 				58EAC2CD5207BE73347D5758 /* ChatScreen.swift in Sources */,
 				9B42A03615909E775425CFDB /* MeetreeIOSApp.swift in Sources */,
+				539B085330DCE3E000B6B867 /* exmaple_sneha.swift in Sources */,
 				B41B6A99608A8D814ECD5CB4 /* MeetreeModels.swift in Sources */,
 				E1DDA07A3ED79CC525B68870 /* MeetreeStore.swift in Sources */,
 				9B426B9729424DDECE2CD800 /* MinutesScreen.swift in Sources */,
