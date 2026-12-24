@@ -1027,29 +1027,50 @@ private struct SiriOrbLogoBadge: View {
     }
 }
 
-private struct AppleCalendarLogoBadge: View {
+struct AppleCalendarLogoBadge: View {
+    var size: CGFloat = 34
+    var dueLabel: String? = nil
+
+    private var targetDate: Date {
+        let cal = Calendar.current
+        switch dueLabel {
+        case "Due tomorrow":
+            return cal.date(byAdding: .day, value: 1, to: Date()) ?? Date()
+        case "Due this week":
+            return cal.date(byAdding: .day, value: 3, to: Date()) ?? Date()
+        case "Overdue":
+            return cal.date(byAdding: .day, value: -1, to: Date()) ?? Date()
+        default:
+            return Date()
+        }
+    }
+
     private var dayNumber: String {
         let fmt = DateFormatter()
         fmt.dateFormat = "d"
-        return fmt.string(from: Date())
+        return fmt.string(from: targetDate)
     }
 
     var body: some View {
+        let cornerRadius = size * (10.0 / 34.0)
+        let headerHeight = size * (10.0 / 34.0)
+        let fontSize = size * (14.0 / 34.0)
+
         VStack(spacing: 0) {
             Color(hex: 0xFF3B30)
-                .frame(height: 10)
+                .frame(height: headerHeight)
             ZStack {
                 Color.white
                 Text(dayNumber)
-                    .font(.system(size: 14, weight: .bold).monospacedDigit())
+                    .font(.system(size: fontSize, weight: .bold).monospacedDigit())
                     .foregroundStyle(Color(hex: 0x1C1C1E))
             }
         }
-        .frame(width: 34, height: 34)
-        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .frame(width: size, height: size)
+        .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .stroke(Color.black.opacity(0.10), lineWidth: 0.7)
+            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                .stroke(Color.black.opacity(0.12), lineWidth: 0.7)
         )
     }
 }

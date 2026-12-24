@@ -24,8 +24,30 @@ struct ThreadDetailScreen: View {
                 seen.insert(p)
                 result.append(p)
             }
+            for item in m.actionItems where !item.owner.isEmpty && !seen.contains(item.owner) {
+                seen.insert(item.owner)
+                result.append(item.owner)
+            }
         }
         return result
+    }
+
+    private struct ParticipantTaskSummary: Identifiable {
+        var id: String { name }
+        let name: String
+        let done: Int
+        let pending: Int
+        var total: Int { done + pending }
+    }
+
+    private var participantTaskSummaries: [ParticipantTaskSummary] {
+        let allItems = threadMeetings.flatMap(\.actionItems)
+        return uniqueParticipants.map { person in
+            let personItems = allItems.filter { $0.owner == person }
+            let doneCount = personItems.filter(\.done).count
+            let pendingCount = personItems.count - doneCount
+            return ParticipantTaskSummary(name: person, done: doneCount, pending: pendingCount)
+        }
     }
 
     private var isCoralThread: Bool {
@@ -135,6 +157,32 @@ struct ThreadDetailScreen: View {
                             .padding(.bottom, 24)
                         }
 
+                        // Participants & Task Completion (before Timeline)
+                        if !participantTaskSummaries.isEmpty {
+                            SectionHeaderRow(
+                                title: "Participants",
+                                trailingText: "\(participantTaskSummaries.count)",
+                                trailingColor: EaseTokens.inkSecondary
+                            )
+
+                            VStack(spacing: 0) {
+                                ForEach(Array(participantTaskSummaries.enumerated()), id: \.element.id) { idx, stat in
+                                    ParticipantTaskRow(
+                                        name: stat.name,
+                                        done: stat.done,
+                                        pending: stat.pending,
+                                        avatarColor: avatarTint(for: stat.name)
+                                    )
+
+                                    if idx < participantTaskSummaries.count - 1 {
+                                        Divider().padding(.leading, 62)
+                                    }
+                                }
+                            }
+                            .easeCard(cornerRadius: 20)
+                            .padding(.bottom, 24)
+                        }
+
                         // Chronological Timeline
                         SectionHeaderRow(
                             title: "Timeline",
@@ -218,7 +266,7 @@ struct ThreadDetailScreen: View {
                                 Label("Delete Group", systemImage: "trash")
                             }
                         } label: {
-                            Image(systemName: "ellipsis.circle")
+                            Image(systemName: "ellipsis")
                                 .font(.body.weight(.semibold))
                         }
                         .foregroundStyle(EaseTokens.ink)
@@ -263,6 +311,97 @@ struct ThreadDetailScreen: View {
             }
         }
     }
+}
+
+private struct ParticipantTaskRow: View {
+    let name: String
+    let done: Int
+    let pending: Int
+    let avatarColor: Color
+
+    private var total: Int { done + pending }
+
+    private var initials: String {
+        name.split(separator: " ")
+            .prefix(2)
+            .compactMap { $0.first.map(String.init) }
+            .joined()
+            .uppercased()
+    }
+
+    private var displayDots: (filled: Int, empty: Int) {
+        guard total > 0 else { return (0, 0) }
+        let maxDots = 6
+        if total <= maxDots {
+            return (done, pending)
+        }
+        let filled = Int((Double(done) / Double(total) * Double(maxDots)).rounded())
+        return (filled, max(0, maxDots - filled))
+    }
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Text(initials)
+                .font(.caption.weight(.bold))
+                .foregroundStyle(.white)
+                .frame(width: 34, height: 34)
+                .background(avatarColor)
+                .clipShape(Circle())
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(name)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(EaseTokens.ink)
+                    .lineLimit(1)
+
+                Text(total == 0 ? "No tasks assigned" : "\(done) done · \(pending) pending")
+                    .font(.caption)
+                    .foregroundStyle(EaseTokens.inkSecondary)
+            }
+
+            Spacer(minLength: 8)
+
+            if total > 0 {
+                HStack(spacing: 8) {
+                    HStack(spacing: 4) {
+                        ForEach(0..<displayDots.filled, id: \.self) { _ in
+                            Circle()
+                                .fill(EaseTokens.green)
+                                .frame(width: 8, height: 8)
+                        }
+                        ForEach(0..<displayDots.empty, id: \.self) { _ in
+                            Circle()
+                                .strokeBorder(EaseTokens.coralDeep, lineWidth: 1.5)
+                                .frame(width: 8, height: 8)
+                        }
+                    }
+
+                    Text("\(done)/\(total)")
+                        .font(.caption.weight(.bold).monospacedDigit())
+                        .foregroundStyle(pending == 0 ? EaseTokens.green : EaseTokens.ink)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                        .background(pending == 0 ? EaseTokens.greenSoft : EaseTokens.surfaceMuted)
+                        .clipShape(Capsule())
+                }
+            } else {
+                Text("0/0")
+                    .font(.caption.weight(.semibold).monospacedDigit())
+                    .foregroundStyle(EaseTokens.inkTertiary)
+            }
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
+    }
+}
+
+private func avatarTint(for name: String) -> Color {
+    let lower = name.lowercased()
+    if lower.contains("priya") { return EaseTokens.lilacDeep }
+    if lower.contains("rohan") { return EaseTokens.coralDeep }
+    if lower.contains("kabir") { return Color(hex: 0x2F6B5E) }
+    if lower.contains("neha") { return Color(hex: 0xB45309) }
+    return EaseTokens.ink
 }
 
 private struct CompactPillLabelStyle: LabelStyle {

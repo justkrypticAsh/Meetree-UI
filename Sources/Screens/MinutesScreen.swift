@@ -40,31 +40,54 @@ struct MinutesScreen: View {
 
                 ScrollView(showsIndicators: false) {
                     VStack(alignment: .leading, spacing: 0) {
-                        // Clean Editorial Header: Title first, then thread label + date/time
-                        VStack(alignment: .leading, spacing: 8) {
+                        // Clean Organized Header: Title first, structured tag row, aligned icon metadata strip
+                        VStack(alignment: .leading, spacing: 10) {
                             Text(m.title)
                                 .font(.title2.weight(.heavy))
                                 .tracking(-0.6)
                                 .foregroundStyle(EaseTokens.ink)
                                 .fixedSize(horizontal: false, vertical: true)
 
-                            HStack(spacing: 8) {
-                                if let thread {
-                                    Text(thread.name)
-                                        .font(.caption.weight(.semibold))
-                                        .foregroundStyle(isCoralThread ? EaseTokens.coralDeep : EaseTokens.lilacDeep)
-                                        .padding(.horizontal, 10)
-                                        .padding(.vertical, 4)
-                                        .background(isCoralThread ? EaseTokens.coralSoft : EaseTokens.lilacSoft)
-                                        .clipShape(Capsule())
+                            if thread != nil || (!m.domain.isEmpty && m.domain != "General") {
+                                HStack(spacing: 8) {
+                                    if let thread {
+                                        Text(thread.name)
+                                            .font(.caption.weight(.semibold))
+                                            .foregroundStyle(isCoralThread ? EaseTokens.coralDeep : EaseTokens.lilacDeep)
+                                            .padding(.horizontal, 10)
+                                            .padding(.vertical, 4)
+                                            .background(isCoralThread ? EaseTokens.coralSoft : EaseTokens.lilacSoft)
+                                            .clipShape(Capsule())
+                                    }
 
-                                    Text("·")
+                                    if !m.domain.isEmpty && m.domain != "General" {
+                                        Text(m.domain)
+                                            .font(.caption.weight(.semibold))
+                                            .foregroundStyle(EaseTokens.inkSecondary)
+                                            .padding(.horizontal, 10)
+                                            .padding(.vertical, 4)
+                                            .background(EaseTokens.surfaceMuted)
+                                            .clipShape(Capsule())
+                                    }
+                                }
+                            }
+
+                            VStack(alignment: .leading, spacing: 5) {
+                                HStack(spacing: 14) {
+                                    Label(m.date, systemImage: "calendar")
+                                        .font(.caption.weight(.medium))
+                                        .foregroundStyle(EaseTokens.inkSecondary)
+
+                                    Label(m.duration, systemImage: "clock")
+                                        .font(.caption.weight(.medium).monospacedDigit())
                                         .foregroundStyle(EaseTokens.inkSecondary)
                                 }
 
-                                Text(m.date)
-                                    .font(.caption.weight(.medium))
-                                    .foregroundStyle(EaseTokens.inkSecondary)
+                                if !m.venue.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                                    Label(m.venue, systemImage: "mappin.and.ellipse")
+                                        .font(.caption.weight(.medium))
+                                        .foregroundStyle(EaseTokens.inkSecondary)
+                                }
                             }
                         }
                         .padding(.bottom, 18)
@@ -189,6 +212,56 @@ struct MinutesScreen: View {
                         .padding(.bottom, 18)
 
                         if selectedTab == .summary {
+                            // Agenda Points Card (always shown before Summary)
+                            VStack(alignment: .leading, spacing: 10) {
+                                HStack(spacing: 8) {
+                                    Image(systemName: "list.bullet.rectangle.portrait.fill")
+                                        .font(.caption.weight(.bold))
+                                        .foregroundStyle(EaseTokens.coralDeep)
+                                        .frame(width: 24, height: 24)
+                                        .background(EaseTokens.coralSoft)
+                                        .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+
+                                    Text("Agenda")
+                                        .font(.subheadline.weight(.bold))
+                                        .foregroundStyle(EaseTokens.ink)
+
+                                    Spacer()
+
+                                    if !m.agendaPoints.isEmpty {
+                                        Text("\(m.agendaPoints.count) \(m.agendaPoints.count == 1 ? "point" : "points")")
+                                            .font(.caption2.weight(.semibold).monospacedDigit())
+                                            .foregroundStyle(EaseTokens.inkSecondary)
+                                    }
+                                }
+
+                                if m.agendaPoints.isEmpty {
+                                    Text("No preset agenda for this session.")
+                                        .font(.subheadline)
+                                        .foregroundStyle(EaseTokens.inkSecondary)
+                                } else {
+                                    VStack(alignment: .leading, spacing: 7) {
+                                        ForEach(Array(m.agendaPoints.enumerated()), id: \.offset) { _, point in
+                                            HStack(alignment: .top, spacing: 9) {
+                                                Circle()
+                                                    .fill(EaseTokens.coral)
+                                                    .frame(width: 6, height: 6)
+                                                    .padding(.top, 6)
+
+                                                Text(point)
+                                                    .font(.subheadline)
+                                                    .foregroundStyle(EaseTokens.ink)
+                                                    .fixedSize(horizontal: false, vertical: true)
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(16)
+                            .easeCard(cornerRadius: 20)
+                            .padding(.bottom, 12)
+
                             // Clean Summary Card (no AI sparkles, no quote/Arnab)
                             VStack(alignment: .leading, spacing: 14) {
                                 HStack(spacing: 8) {
@@ -246,6 +319,121 @@ struct MinutesScreen: View {
                                     .strokeBorder(EaseTokens.coral.opacity(0.14), lineWidth: 1)
                             )
                             .shadow(color: Color.black.opacity(0.03), radius: 10, x: 0, y: 4)
+                            .padding(.bottom, 20)
+
+                            // Main Action Items Preview directly after Summary (Progressive Disclosure -> ActionItemsScreen)
+                            let mainActions = Array(
+                                m.actionItems
+                                    .sorted { lhs, rhs in
+                                        if lhs.done != rhs.done { return !lhs.done }
+                                        if lhs.important != rhs.important { return lhs.important }
+                                        return false
+                                    }
+                                    .prefix(3)
+                            )
+                            let openActionsCount = m.actionItems.filter { !$0.done }.count
+
+                            Button {
+                                store.push(.actionItems(meetingId: m.id))
+                            } label: {
+                                VStack(alignment: .leading, spacing: 0) {
+                                    HStack(spacing: 10) {
+                                        Image(systemName: "checklist")
+                                            .font(.caption.weight(.bold))
+                                            .foregroundStyle(EaseTokens.lilacDeep)
+                                            .frame(width: 26, height: 26)
+                                            .background(EaseTokens.lilacSoft)
+                                            .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
+
+                                        Text("Action Items")
+                                            .font(.subheadline.weight(.bold))
+                                            .foregroundStyle(EaseTokens.ink)
+
+                                        Spacer()
+
+                                        if !m.actionItems.isEmpty {
+                                            Text(openActionsCount > 0 ? "\(openActionsCount) open" : "All done")
+                                                .font(.caption2.weight(.bold).monospacedDigit())
+                                                .foregroundStyle(openActionsCount > 0 ? EaseTokens.lilacDeep : EaseTokens.green)
+                                                .padding(.horizontal, 9)
+                                                .padding(.vertical, 4)
+                                                .background(openActionsCount > 0 ? EaseTokens.lilacSoft : EaseTokens.greenSoft)
+                                                .clipShape(Capsule())
+                                        }
+
+                                        Image(systemName: "chevron.right")
+                                            .font(.caption.weight(.semibold))
+                                            .foregroundStyle(EaseTokens.inkSecondary.opacity(0.65))
+                                    }
+                                    .padding(.horizontal, 16)
+                                    .padding(.vertical, 14)
+
+                                    Divider().padding(.leading, 16)
+
+                                    if mainActions.isEmpty {
+                                        HStack {
+                                            Text("No action items yet — tap to add")
+                                                .font(.subheadline)
+                                                .foregroundStyle(EaseTokens.inkSecondary)
+                                            Spacer()
+                                            Image(systemName: "chevron.right")
+                                                .font(.caption2.weight(.semibold))
+                                                .foregroundStyle(EaseTokens.inkTertiary)
+                                        }
+                                        .padding(.horizontal, 16)
+                                        .padding(.vertical, 13)
+                                    } else {
+                                        VStack(spacing: 0) {
+                                            ForEach(Array(mainActions.enumerated()), id: \.element.id) { idx, item in
+                                                HStack(alignment: .top, spacing: 11) {
+                                                    Image(systemName: item.done ? "checkmark.circle.fill" : "circle")
+                                                        .font(.subheadline.weight(.semibold))
+                                                        .foregroundStyle(item.done ? EaseTokens.green : (item.important ? EaseTokens.coralDeep : EaseTokens.lilacDeep))
+                                                        .padding(.top, 1)
+
+                                                    VStack(alignment: .leading, spacing: 3) {
+                                                        Text(item.text)
+                                                            .font(.subheadline.weight(.medium))
+                                                            .foregroundStyle(item.done ? EaseTokens.inkSecondary : EaseTokens.ink)
+                                                            .strikethrough(item.done)
+                                                            .multilineTextAlignment(.leading)
+                                                            .lineLimit(2)
+
+                                                        HStack(spacing: 6) {
+                                                            Text(item.owner == store.profile.name ? "Assigned to you · by \(item.assignedBy)" : "Assigned to \(item.owner)")
+                                                                .font(.caption2.weight(.medium))
+                                                                .foregroundStyle(EaseTokens.inkSecondary)
+
+                                                            if item.important && !item.done {
+                                                                Text("· Important")
+                                                                    .font(.caption2.weight(.bold))
+                                                                    .foregroundStyle(EaseTokens.coralDeep)
+                                                            }
+                                                        }
+                                                    }
+
+                                                    Spacer(minLength: 6)
+
+                                                    Image(systemName: "chevron.right")
+                                                        .font(.caption2.weight(.semibold))
+                                                        .foregroundStyle(EaseTokens.inkTertiary)
+                                                        .padding(.top, 4)
+                                                }
+                                                .padding(.horizontal, 16)
+                                                .padding(.vertical, 12)
+
+                                                if idx < mainActions.count - 1 {
+                                                    Divider().padding(.leading, 44)
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .easeCard(cornerRadius: 20)
+                                .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
                             .padding(.bottom, 20)
 
                             if !m.decisions.isEmpty {
@@ -390,46 +578,6 @@ struct MinutesScreen: View {
                                 .easeCard(cornerRadius: 20)
                                 .padding(.bottom, 20)
                             }
-
-                            // Simple Native Action Items Row (Summary tab only)
-                            Button {
-                                store.push(.actionItems(meetingId: m.id))
-                            } label: {
-                                HStack(spacing: 12) {
-                                    Image(systemName: "checklist")
-                                        .font(.system(size: 14, weight: .bold))
-                                        .foregroundStyle(EaseTokens.lilacDeep)
-                                        .frame(width: 32, height: 32)
-                                        .background(EaseTokens.lilacSoft)
-                                        .clipShape(Circle())
-
-                                    Text("Action Items")
-                                        .font(.subheadline.weight(.semibold))
-                                        .foregroundStyle(EaseTokens.ink)
-
-                                    Spacer()
-
-                                    if !m.actionItems.isEmpty {
-                                        Text("\(m.actionItems.count)")
-                                            .font(.caption.weight(.bold).monospacedDigit())
-                                            .foregroundStyle(EaseTokens.lilacDeep)
-                                            .padding(.horizontal, 8)
-                                            .padding(.vertical, 3)
-                                            .background(EaseTokens.lilacSoft)
-                                            .clipShape(Capsule())
-                                    }
-
-                                    Image(systemName: "chevron.right")
-                                        .font(.caption.weight(.semibold))
-                                        .foregroundStyle(EaseTokens.inkSecondary.opacity(0.6))
-                                }
-                                .padding(.horizontal, 15)
-                                .padding(.vertical, 13)
-                                .contentShape(Rectangle())
-                            }
-                            .buttonStyle(.plain)
-                            .easeCard(cornerRadius: 18)
-                            .padding(.bottom, 20)
 
                             // Clean full-width Done button at bottom (Summary tab only)
                             Button {

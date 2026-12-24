@@ -3,10 +3,29 @@ import SwiftUI
 struct ThreadDeckCardView: View {
     let thread: MeetingThread
     let meetingCount: Int
+    var openTaskCount: Int = 0
+    var totalTaskCount: Int = 0
     var latestMeetingTitle: String? = nil
     var index: Int = 0
     var expansionProgress: CGFloat = 0
     let onTap: () -> Void
+
+    private var tasksLabel: String {
+        if totalTaskCount == 0 {
+            return "0 tasks"
+        }
+        if openTaskCount == 0 {
+            return "\(totalTaskCount) done"
+        }
+        return "\(openTaskCount) open"
+    }
+
+    private var tasksIconName: String {
+        if totalTaskCount == 0 {
+            return "checklist"
+        }
+        return openTaskCount == 0 ? "checkmark.circle.fill" : "checklist"
+    }
 
     private var isCoralCard: Bool {
         index.isMultiple(of: 2)
@@ -89,13 +108,23 @@ struct ThreadDeckCardView: View {
 
                         Spacer(minLength: 8)
 
-                        Text("\(meetingCount) \(meetingCount == 1 ? "Meeting" : "Meetings")")
-                            .font(.caption2.weight(.bold))
-                            .foregroundStyle(pillTextColor)
-                            .padding(.horizontal, 10)
-                            .padding(.vertical, 4)
-                            .background(pillBackground)
-                            .clipShape(Capsule())
+                        HStack(spacing: 6) {
+                            Label(tasksLabel, systemImage: tasksIconName)
+                                .font(.caption2.weight(.bold))
+                                .foregroundStyle(isCoralCard ? .white : Color(hex: 0x522882))
+                                .padding(.horizontal, 9)
+                                .padding(.vertical, 4)
+                                .background(isCoralCard ? Color.black.opacity(0.20) : Color(hex: 0x7A3EB8, alpha: 0.14))
+                                .clipShape(Capsule())
+
+                            Text("\(meetingCount) \(meetingCount == 1 ? "Meeting" : "Meetings")")
+                                .font(.caption2.weight(.bold))
+                                .foregroundStyle(pillTextColor)
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 4)
+                                .background(pillBackground)
+                                .clipShape(Capsule())
+                        }
                     }
 
                     // Single persistent title view for continuous Magic Move morphing (no blip)
@@ -128,6 +157,19 @@ struct ThreadDeckCardView: View {
                             }
                             .foregroundStyle(primaryTextColor.opacity(0.92))
                             .padding(.top, 10)
+                        }
+
+                        if totalTaskCount > 0 {
+                            let doneCount = totalTaskCount - openTaskCount
+                            HStack(spacing: 6) {
+                                Image(systemName: "checklist")
+                                    .font(.caption2.weight(.semibold))
+                                Text("Action items: \(doneCount) done · \(openTaskCount) open")
+                                    .font(.caption.weight(.semibold))
+                                    .lineLimit(1)
+                            }
+                            .foregroundStyle(primaryTextColor.opacity(0.88))
+                            .padding(.top, 5)
                         }
                     }
                     .opacity(detailOpacity)
@@ -164,6 +206,8 @@ struct ThreadDeckCardView: View {
                 lastDate: "Yesterday"
             ),
             meetingCount: 2,
+            openTaskCount: 2,
+            totalTaskCount: 4,
             index: 0,
             expansionProgress: 0,
             onTap: {}
@@ -177,6 +221,8 @@ struct ThreadDeckCardView: View {
                 lastDate: "2d ago"
             ),
             meetingCount: 3,
+            openTaskCount: 1,
+            totalTaskCount: 2,
             index: 1,
             expansionProgress: 0,
             onTap: {}

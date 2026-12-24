@@ -81,6 +81,9 @@ final class MeetreeStore {
         Meeting(
             id: "m1",
             title: "Design System & Checkout Flow",
+            agenda: "Review mobile Safari checkout drop-off metrics\nSimplify UPI intent one-tap retry flow\nConfirm design token freeze window",
+            venue: "Studio Room 3B · HQ",
+            domain: "Product & Design",
             date: "Yesterday, 4:30 PM",
             duration: "34m",
             threadId: "t1",
@@ -107,7 +110,10 @@ final class MeetreeStore {
                     owner: "Priya Nair",
                     dueLabel: "Due tomorrow",
                     done: false,
-                    important: true
+                    important: true,
+                    comments: [
+                        TaskComment(id: "cm1", author: "Priya Nair", text: "Exporting Figma redlines and iOS tap targets tonight.", timestamp: "2h ago")
+                    ]
                 ),
                 ActionItem(
                     id: "a2",
@@ -116,7 +122,18 @@ final class MeetreeStore {
                     assignedBy: "Priya Nair",
                     dueLabel: "Due today",
                     done: false,
-                    important: true
+                    important: true,
+                    comments: [
+                        TaskComment(id: "cm2", author: "Priya Nair", text: "Keep retry message under two short lines.", timestamp: "Yesterday")
+                    ]
+                ),
+                ActionItem(
+                    id: "a1b",
+                    text: "Lock mobile Safari sticky checkout header height",
+                    owner: "Rohan Verma",
+                    assignedBy: "Aarav Sharma",
+                    done: true,
+                    important: false
                 )
             ],
             transcript: [
@@ -129,6 +146,9 @@ final class MeetreeStore {
         Meeting(
             id: "m2",
             title: "Information Architecture Kickoff",
+            agenda: "Audit top-level navigation items\nConsolidate pricing & case study routes",
+            venue: "Design Bay · Floor 3",
+            domain: "Product & Design",
             date: "3 days ago",
             duration: "28m",
             threadId: "t1",
@@ -149,12 +169,23 @@ final class MeetreeStore {
                     dueLabel: "Overdue",
                     done: true,
                     important: false
+                ),
+                ActionItem(
+                    id: "a5b",
+                    text: "Publish 4-item navigation sitemap in Figma",
+                    owner: "Priya Nair",
+                    assignedBy: "Aarav Sharma",
+                    done: true,
+                    important: false
                 )
             ]
         ),
         Meeting(
             id: "m3",
             title: "Data Room & Cohort Audit",
+            agenda: "Verify Q3 net retention numbers against auditor sheet\nFinalize 18-month retention cohort slide\nCheck gross margin bridge reconciliations",
+            venue: "Executive Suite 2",
+            domain: "Finance & Legal",
             date: "2 days ago",
             duration: "42m",
             threadId: "t2",
@@ -174,6 +205,14 @@ final class MeetreeStore {
                     dueLabel: "Overdue",
                     done: true,
                     important: false
+                ),
+                ActionItem(
+                    id: "a3b",
+                    text: "Export 18-month retention slide to PDF deck",
+                    owner: "Kabir Malhotra",
+                    assignedBy: "Aarav Sharma",
+                    done: false,
+                    important: false
                 )
             ],
             transcript: [
@@ -185,6 +224,9 @@ final class MeetreeStore {
         Meeting(
             id: "m5",
             title: "Legal & ESOP Pool Alignment",
+            agenda: "Review post-round 10% option pool model\nAlign term sheet definitions with counsel",
+            venue: "Boardroom 2",
+            domain: "Finance & Legal",
             date: "5 days ago",
             duration: "31m",
             threadId: "t2",
@@ -195,11 +237,23 @@ final class MeetreeStore {
             summary: "Aligned with outside counsel on option pool sizing and term sheet definitions.",
             decisions: ["Target 10% post-round option pool in pro-forma cap table."],
             openQuestions: [],
-            actionItems: []
+            actionItems: [
+                ActionItem(
+                    id: "a6",
+                    text: "Confirm ESOP pool cap-table timing with legal",
+                    owner: "Aarav Sharma",
+                    assignedBy: "Kabir Malhotra",
+                    done: false,
+                    important: false
+                )
+            ]
         ),
         Meeting(
             id: "m9",
             title: "Investor Metrics Pre-Read",
+            agenda: "Cut gross margin bridge down to 2 slides\nSet pre-read distribution schedule",
+            venue: "Conference Room B",
+            domain: "Finance & Legal",
             date: "6 days ago",
             duration: "24m",
             threadId: "t2",
@@ -210,11 +264,23 @@ final class MeetreeStore {
             summary: "Finalized pre-read slides for Series A partner sync.",
             decisions: ["Share updated deck 24 hours ahead."],
             openQuestions: [],
-            actionItems: []
+            actionItems: [
+                ActionItem(
+                    id: "a7",
+                    text: "Send partner pre-read link 24 hours ahead",
+                    owner: "Neha Joshi",
+                    assignedBy: "Kabir Malhotra",
+                    done: true,
+                    important: false
+                )
+            ]
         ),
         Meeting(
             id: "m6",
             title: "Staff Backend Debrief — Panel A",
+            agenda: "Compare distributed lock rubric scores\nDecide founder & comp loop advancement",
+            venue: "Conference Room A",
+            domain: "Hiring",
             date: "4 days ago",
             duration: "26m",
             threadId: "t3",
@@ -233,12 +299,23 @@ final class MeetreeStore {
                     assignedBy: "Rohan Verma",
                     done: true,
                     important: false
+                ),
+                ActionItem(
+                    id: "a4b",
+                    text: "Schedule founder culture round for both finalists",
+                    owner: "Neha Joshi",
+                    assignedBy: "Rohan Verma",
+                    done: false,
+                    important: false
                 )
             ]
         ),
         Meeting(
             id: "m7",
             title: "Q4 Engineering Headcount Calibration",
+            agenda: "Balance generalist vs specialist backend ratio\nLock Q4 staff offer budget",
+            venue: "Boardroom 1 · HQ",
+            domain: "Hiring",
             date: "1 week ago",
             duration: "38m",
             threadId: "t3",
@@ -249,11 +326,23 @@ final class MeetreeStore {
             summary: "Set Q4 hiring bands and interview loop structure across core platform teams.",
             decisions: ["Cap Q4 backend offers at two staff-band openings."],
             openQuestions: [],
-            actionItems: []
+            actionItems: [
+                ActionItem(
+                    id: "a8",
+                    text: "Update staff backend scorecard in ATS",
+                    owner: "Rohan Verma",
+                    assignedBy: "Aarav Sharma",
+                    done: true,
+                    important: false
+                )
+            ]
         ),
         Meeting(
             id: "m8",
             title: "Annual Tier Packaging Brainstorm",
+            agenda: "Compare Pro vs Team annual pricing split\nEvaluate 20% annual discount test",
+            venue: "Studio Room 2A",
+            domain: "Sales & Marketing",
             date: "5 days ago",
             duration: "19m",
             threadId: "t4",
@@ -264,11 +353,23 @@ final class MeetreeStore {
             summary: "Early brainstorm on Pro vs Team annual pricing tiers.",
             decisions: ["Test 20% annual billing discount in Q1."],
             openQuestions: [],
-            actionItems: []
+            actionItems: [
+                ActionItem(
+                    id: "a9",
+                    text: "Draft Q1 annual pricing comparison banner",
+                    owner: "Priya Nair",
+                    assignedBy: "Aarav Sharma",
+                    done: false,
+                    important: false
+                )
+            ]
         ),
         Meeting(
-            id: "m9",
+            id: "m11",
             title: "Enterprise Seat Tier Follow-up",
+            agenda: "Define Pro vs Team feature gates\nConfirm SSO & audit log bundling",
+            venue: "Meeting Pod 4",
+            domain: "Sales & Marketing",
             date: "6 days ago",
             duration: "24m",
             threadId: "t4",
@@ -279,11 +380,23 @@ final class MeetreeStore {
             summary: "Finalized feature gating between Pro and Team annual plans.",
             decisions: ["Keep Pro self-serve; gate SSO under Team."],
             openQuestions: [],
-            actionItems: []
+            actionItems: [
+                ActionItem(
+                    id: "a10",
+                    text: "Map SSO entitlement flag for Team tier",
+                    owner: "Kabir Malhotra",
+                    assignedBy: "Aarav Sharma",
+                    done: true,
+                    important: false
+                )
+            ]
         ),
         Meeting(
             id: "m4",
             title: "Vendor Sync — Cloud Telephony",
+            agenda: "Inspect OTP latency under Airtel & Jio load\nPlan 7-day SIP failover test",
+            venue: "Boardroom 3 · HQ",
+            domain: "Engineering",
             date: "Today, 10:15 AM",
             duration: "22m",
             threadId: nil,
@@ -294,11 +407,31 @@ final class MeetreeStore {
             summary: "Evaluated SIP trunk reliability and edge latency for OTP delivery.",
             decisions: ["Run 7-day failover test before cutover."],
             openQuestions: [],
-            actionItems: []
+            actionItems: [
+                ActionItem(
+                    id: "a11",
+                    text: "Monitor Airtel/Jio SIP failover logs for 7 days",
+                    owner: "Neha Joshi",
+                    assignedBy: "Aarav Sharma",
+                    done: false,
+                    important: false
+                ),
+                ActionItem(
+                    id: "a12",
+                    text: "Share vendor SLA benchmark with infra",
+                    owner: "Aarav Sharma",
+                    assignedBy: "Neha Joshi",
+                    done: true,
+                    important: false
+                )
+            ]
         ),
         Meeting(
             id: "m10",
             title: "Design Critique — Mobile Navigation",
+            agenda: "Simplify bottom ask-bar interaction\nVerify native NavigationStack push/pop feel",
+            venue: "Studio Room 3B",
+            domain: "Product & Design",
             date: "3 days ago",
             duration: "31m",
             threadId: nil,
@@ -309,7 +442,16 @@ final class MeetreeStore {
             summary: "Reviewed iOS native navigation patterns and gesture transitions.",
             decisions: ["Use standard NavigationStack transitions across detail screens."],
             openQuestions: [],
-            actionItems: []
+            actionItems: [
+                ActionItem(
+                    id: "a13",
+                    text: "Audit tab/navigation bar contrast in light mode",
+                    owner: "Priya Nair",
+                    assignedBy: "Aarav Sharma",
+                    done: true,
+                    important: false
+                )
+            ]
         )
     ]
 
@@ -330,6 +472,9 @@ final class MeetreeStore {
         ScheduledMeeting(
             id: "s1",
             title: "Frontend Staging Walkthrough",
+            agenda: "Verify UPI retry UX on mobile Safari\nReview sticky header spacing on small screens\nSign off checkout token freeze",
+            venue: "Studio Room 3B · HQ",
+            domain: "Product & Design",
             dateKey: MeetreeStore.todayKey,
             time: "3:30 PM",
             durationMinutes: 60,
@@ -340,6 +485,9 @@ final class MeetreeStore {
         ScheduledMeeting(
             id: "s2",
             title: "Partner Dry Run — Metrics",
+            agenda: "Walk through 18-month retention cohorts\nConfirm ESOP pool cap-table impact",
+            venue: "Executive Suite 2",
+            domain: "Finance & Legal",
             dateKey: MeetreeStore.offsetDayKey(1),
             time: "6:00 PM",
             durationMinutes: 45,
@@ -350,6 +498,9 @@ final class MeetreeStore {
         ScheduledMeeting(
             id: "s3",
             title: "Staff Candidate Offer Review",
+            agenda: "Finalize engineering comp band\nAlign on team placement",
+            venue: "Boardroom 2",
+            domain: "Hiring",
             dateKey: MeetreeStore.offsetDayKey(2),
             time: "11:00 AM",
             durationMinutes: 30,
@@ -360,6 +511,9 @@ final class MeetreeStore {
         ScheduledMeeting(
             id: "s4",
             title: "Q4 Design Token Sync",
+            agenda: "Audit spacing & typography scale\nVerify coral/lilac surface tokens",
+            venue: "Design Bay · Floor 3",
+            domain: "Product & Design",
             dateKey: MeetreeStore.offsetDayKey(3),
             time: "2:00 PM",
             durationMinutes: 90,
@@ -410,10 +564,24 @@ final class MeetreeStore {
     var isRecordingPaused: Bool = false
     var recordingSeconds: Int = 0
     var recordingTitle: String = ""
+    var recordingAgenda: String = ""
+    var recordingVenue: String = ""
+    var recordingDomain: String = "General"
+    var recordingThreadId: String? = "t1"
+    var recordingParticipants: [String]? = nil
     var recordingBookmarks: [String] = []
 
     @ObservationIgnored private var timerTask: Task<Void, Never>?
     @ObservationIgnored private var toastTask: Task<Void, Never>?
+
+    static let domains = [
+        "General",
+        "Product & Design",
+        "Engineering",
+        "Finance & Legal",
+        "Hiring",
+        "Sales & Marketing"
+    ]
 
     static let owners = [
         "Aarav Sharma",
@@ -536,8 +704,32 @@ final class MeetreeStore {
         for idx in meetings.indices {
             if let aIdx = meetings[idx].actionItems.firstIndex(where: { $0.id == id }) {
                 meetings[idx].actionItems[aIdx].done.toggle()
+                if meetings[idx].actionItems[aIdx].done {
+                    meetings[idx].actionItems[aIdx].inProgress = false
+                }
                 hapticTrigger += 1
                 showToast(meetings[idx].actionItems[aIdx].done ? "Completed" : "Reopened")
+                break
+            }
+        }
+    }
+
+    func setActionItemStatus(id: String, status: ActionItemStatus) {
+        for idx in meetings.indices {
+            if let aIdx = meetings[idx].actionItems.firstIndex(where: { $0.id == id }) {
+                switch status {
+                case .pending:
+                    meetings[idx].actionItems[aIdx].done = false
+                    meetings[idx].actionItems[aIdx].inProgress = false
+                case .inProgress:
+                    meetings[idx].actionItems[aIdx].done = false
+                    meetings[idx].actionItems[aIdx].inProgress = true
+                case .completed:
+                    meetings[idx].actionItems[aIdx].done = true
+                    meetings[idx].actionItems[aIdx].inProgress = false
+                }
+                hapticTrigger += 1
+                showToast("Status: \(status.rawValue)")
                 break
             }
         }
@@ -557,6 +749,80 @@ final class MeetreeStore {
         meetings[mIdx].actionItems[aIdx].owner = owner
         hapticTrigger += 1
         showToast("Reassigned to \(owner)")
+    }
+
+    func addActionItem(
+        meetingId: String,
+        text: String,
+        owner: String,
+        assignedBy: String? = nil,
+        dueLabel: String?,
+        important: Bool
+    ) {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty,
+              let mIdx = meetings.firstIndex(where: { $0.id == meetingId }) else {
+            return
+        }
+        let item = ActionItem(
+            id: "a-\(UUID().uuidString.prefix(6))",
+            text: trimmed,
+            owner: owner,
+            assignedBy: assignedBy ?? profile.name,
+            dueLabel: dueLabel,
+            done: false,
+            important: important
+        )
+        meetings[mIdx].actionItems.insert(item, at: 0)
+        hapticTrigger += 1
+        showToast("Task added")
+    }
+
+    func updateActionItem(
+        meetingId: String,
+        actionId: String,
+        text: String,
+        owner: String,
+        dueLabel: String?,
+        important: Bool
+    ) {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty,
+              let mIdx = meetings.firstIndex(where: { $0.id == meetingId }),
+              let aIdx = meetings[mIdx].actionItems.firstIndex(where: { $0.id == actionId }) else {
+            return
+        }
+        meetings[mIdx].actionItems[aIdx].text = trimmed
+        meetings[mIdx].actionItems[aIdx].owner = owner
+        meetings[mIdx].actionItems[aIdx].dueLabel = dueLabel
+        meetings[mIdx].actionItems[aIdx].important = important
+        hapticTrigger += 1
+        showToast("Task updated")
+    }
+
+    func deleteActionItem(meetingId: String, actionId: String) {
+        guard let mIdx = meetings.firstIndex(where: { $0.id == meetingId }) else { return }
+        meetings[mIdx].actionItems.removeAll { $0.id == actionId }
+        hapticTrigger += 1
+        showToast("Task removed")
+    }
+
+    func addComment(to actionId: String, in meetingId: String, text: String) {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty,
+              let mIdx = meetings.firstIndex(where: { $0.id == meetingId }),
+              let aIdx = meetings[mIdx].actionItems.firstIndex(where: { $0.id == actionId }) else {
+            return
+        }
+        let comment = TaskComment(
+            id: "cm-\(UUID().uuidString.prefix(6))",
+            author: profile.name,
+            text: trimmed,
+            timestamp: "Just now"
+        )
+        meetings[mIdx].actionItems[aIdx].comments.append(comment)
+        hapticTrigger += 1
+        showToast("Comment added")
     }
 
     func markReviewed(meetingId: String) {
@@ -699,8 +965,20 @@ final class MeetreeStore {
         chatHistory.removeAll()
     }
 
-    func startRecording(title: String) {
+    func startRecording(
+        title: String,
+        agenda: String = "",
+        venue: String = "",
+        domain: String = "General",
+        threadId: String? = "t1",
+        participants: [String]? = nil
+    ) {
         recordingTitle = title.isEmpty ? "Live Session" : title
+        recordingAgenda = agenda.trimmingCharacters(in: .whitespacesAndNewlines)
+        recordingVenue = venue.trimmingCharacters(in: .whitespacesAndNewlines)
+        recordingDomain = domain.isEmpty ? "General" : domain
+        recordingThreadId = threadId
+        recordingParticipants = participants
         recordingSeconds = 0
         recordingBookmarks = []
         isRecordingPaused = false
@@ -727,13 +1005,23 @@ final class MeetreeStore {
 
     func startScheduled(_ scheduledId: String) {
         guard let item = scheduled.first(where: { $0.id == scheduledId }) else { return }
-        startRecording(title: item.title)
+        startRecording(
+            title: item.title,
+            agenda: item.agenda,
+            venue: item.venue,
+            domain: item.domain,
+            threadId: item.threadId,
+            participants: item.participants
+        )
     }
 
     func openScheduledMeetingPage(_ scheduledId: String) {
         guard let item = scheduled.first(where: { $0.id == scheduledId }) else { return }
         if let existingIdx = meetings.firstIndex(where: { $0.title == item.title }) {
             meetings[existingIdx].date = "Today, \(item.time)"
+            meetings[existingIdx].agenda = item.agenda
+            meetings[existingIdx].venue = item.venue
+            meetings[existingIdx].domain = item.domain
             let syncedParticipants = [profile.name] + item.participants.filter { $0 != profile.name }
             if !syncedParticipants.isEmpty {
                 meetings[existingIdx].participants = syncedParticipants
@@ -745,6 +1033,9 @@ final class MeetreeStore {
         let created = Meeting(
             id: newId,
             title: item.title,
+            agenda: item.agenda,
+            venue: item.venue,
+            domain: item.domain,
             date: "Today, \(item.time)",
             duration: "\(item.durationMinutes)m",
             threadId: item.threadId,
@@ -752,7 +1043,9 @@ final class MeetreeStore {
             participants: [profile.name] + item.participants.filter { $0 != profile.name },
             quote: "“Agenda & key discussion points will populate here once the session is recorded.”",
             quoteBy: item.organizer,
-            summary: "Scheduled session “\(item.title)” at \(item.time) (\(item.durationMinutes) min), organized by \(item.organizer).",
+            summary: item.agenda.isEmpty
+                ? "Scheduled session “\(item.title)” at \(item.time) (\(item.durationMinutes) min), organized by \(item.organizer)."
+                : "Scheduled \(item.domain) session “\(item.title)” at \(item.time) (\(item.durationMinutes) min). Agenda: \(item.agenda)",
             decisions: [],
             openQuestions: [],
             actionItems: []
@@ -765,27 +1058,44 @@ final class MeetreeStore {
         guard isRecording else { return }
         let recordedSeconds = max(recordingSeconds, 12)
         let title = recordingTitle
+        let agenda = recordingAgenda
+        let venue = recordingVenue
+        let domain = recordingDomain
+        let threadId = recordingThreadId
+        let customParticipants = recordingParticipants
         timerTask?.cancel()
         isRecording = false
         isRecordingPaused = false
         recordingSeconds = 0
+        recordingAgenda = ""
+        recordingVenue = ""
+        recordingDomain = "General"
+        recordingThreadId = "t1"
+        recordingParticipants = nil
         hapticTrigger += 1
 
         let mins = max(1, recordedSeconds / 60)
         let newId = "m-\(UUID().uuidString.prefix(6))"
-        let isInstantRecord = title == "Instant Recording" || title == "Live Session"
+        let isInstantRecord = (title == "Instant Recording" || title == "Live Session") && customParticipants == nil
+        let resolvedParticipants = customParticipants ?? (isInstantRecord ? [] : [profile.name, "Priya Nair"])
+        let generatedSummary = agenda.isEmpty
+            ? "Captured live session “\(title)”. Discussed immediate priorities, aligned on next steps, and logged follow-up ownership."
+            : "Captured live \(domain) session “\(title)” covering: \(agenda). Aligned on next steps and logged follow-up ownership."
         let newMeeting = Meeting(
             id: newId,
             title: title,
+            agenda: agenda,
+            venue: venue,
+            domain: domain,
             date: "Just now",
             duration: "\(mins)m",
-            threadId: "t1",
+            threadId: threadId,
             reviewed: false,
-            speakersLabeled: false,
-            participants: isInstantRecord ? [] : [profile.name, "Priya Nair"],
+            speakersLabeled: customParticipants != nil,
+            participants: resolvedParticipants,
             quote: "“Let's ship the clean iOS flow first and validate with the team tomorrow.”",
             quoteBy: "\(profile.name.split(separator: " ").first.map(String.init) ?? "Aarav") · \(formatTime(recordedSeconds))",
-            summary: "Captured live session “\(title)”. Discussed immediate priorities, aligned on next steps, and logged follow-up ownership.",
+            summary: generatedSummary,
             decisions: [
                 "Proceed with the streamlined iOS flow for this week's release."
             ],
@@ -857,17 +1167,23 @@ final class MeetreeStore {
 
     func addScheduledMeeting(
         title: String,
+        agenda: String = "",
+        venue: String = "",
+        domain: String = "General",
         dateKey: String? = nil,
         time: String,
         durationMinutes: Int = 60,
         threadId: String?,
         participants: [String] = ["Priya Nair", "Aarav Sharma"]
     ) {
-        let finalTitle = title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? "Scheduled Meeting" : title
+        let finalTitle = title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? "Planned Meeting" : title
         scheduled.append(
             ScheduledMeeting(
                 id: "s-\(UUID().uuidString.prefix(6))",
                 title: finalTitle,
+                agenda: agenda.trimmingCharacters(in: .whitespacesAndNewlines),
+                venue: venue.trimmingCharacters(in: .whitespacesAndNewlines),
+                domain: domain.isEmpty ? "General" : domain,
                 dateKey: dateKey ?? selectedDateKey,
                 time: time,
                 durationMinutes: durationMinutes,
@@ -878,12 +1194,15 @@ final class MeetreeStore {
         )
         activeSheet = nil
         hapticTrigger += 1
-        showToast("Scheduled “\(finalTitle)”")
+        showToast("Planned “\(finalTitle)”")
     }
 
     func rescheduleMeeting(
         id: String,
         title: String,
+        agenda: String? = nil,
+        venue: String? = nil,
+        domain: String? = nil,
         dateKey: String,
         time: String,
         durationMinutes: Int,
@@ -893,6 +1212,15 @@ final class MeetreeStore {
         guard let idx = scheduled.firstIndex(where: { $0.id == id }) else { return }
         let finalTitle = title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? scheduled[idx].title : title
         scheduled[idx].title = finalTitle
+        if let agenda {
+            scheduled[idx].agenda = agenda.trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+        if let venue {
+            scheduled[idx].venue = venue.trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+        if let domain {
+            scheduled[idx].domain = domain.isEmpty ? "General" : domain
+        }
         scheduled[idx].dateKey = dateKey
         scheduled[idx].time = time
         scheduled[idx].durationMinutes = durationMinutes
@@ -900,6 +1228,6 @@ final class MeetreeStore {
         scheduled[idx].participants = participants
         activeSheet = nil
         hapticTrigger += 1
-        showToast("Rescheduled “\(finalTitle)”")
+        showToast("Updated “\(finalTitle)”")
     }
 }

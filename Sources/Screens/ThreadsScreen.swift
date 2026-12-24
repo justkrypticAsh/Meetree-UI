@@ -277,7 +277,7 @@ struct ThreadsScreen: View {
                         }
                     }
                 } label: {
-                    Image(systemName: "ellipsis.circle")
+                    Image(systemName: "ellipsis")
                         .font(.body.weight(.semibold))
                         .foregroundStyle(EaseTokens.ink)
                 }
@@ -296,6 +296,8 @@ struct ThreadsScreen: View {
         VStack(spacing: -18 + (30 * progress)) {
             ForEach(Array(active.enumerated()), id: \.element.id) { idx, thread in
                 let linked = store.meetings.filter { $0.threadId == thread.id }
+                let allItems = linked.flatMap(\.actionItems)
+                let openTasks = allItems.filter { !$0.done }.count
                 SwipeToDeleteRow(enabled: isStackExpanded) {
                     withAnimation(EaseTokens.springAnimation) {
                         store.deleteThread(id: thread.id)
@@ -304,6 +306,8 @@ struct ThreadsScreen: View {
                     ThreadDeckCardView(
                         thread: thread,
                         meetingCount: linked.count,
+                        openTaskCount: openTasks,
+                        totalTaskCount: allItems.count,
                         latestMeetingTitle: linked.first?.title,
                         index: idx,
                         expansionProgress: progress
@@ -355,6 +359,8 @@ struct ThreadsScreen: View {
         VStack(spacing: 8) {
             ForEach(Array(active.enumerated()), id: \.element.id) { idx, thread in
                 let linked = store.meetings.filter { $0.threadId == thread.id }
+                let allItems = linked.flatMap(\.actionItems)
+                let openTasks = allItems.filter { !$0.done }.count
                 let isCoral = idx.isMultiple(of: 2)
 
                 SwipeToDeleteRow {
@@ -379,7 +385,7 @@ struct ThreadsScreen: View {
                                     .foregroundStyle(EaseTokens.ink)
                                     .lineLimit(1)
 
-                                Text("\(linked.count) meetings · \(thread.lastDate)")
+                                Text("\(linked.count) meetings · \(allItems.count) tasks (\(openTasks) open)")
                                     .font(.caption)
                                     .foregroundStyle(EaseTokens.inkSecondary)
                             }
@@ -427,8 +433,8 @@ struct ThreadsScreen: View {
                                     .lineLimit(1)
 
                                 Text(m.participants.isEmpty
-                                     ? m.date.replacingOccurrences(of: ", ", with: " · ")
-                                     : "\(m.date.replacingOccurrences(of: ", ", with: " · ")) · \(m.participants.count) \(m.participants.count == 1 ? "Member" : "Members")")
+                                     ? "\(m.date.replacingOccurrences(of: ", ", with: " · ")) · \(m.actionItems.count) tasks"
+                                     : "\(m.date.replacingOccurrences(of: ", ", with: " · ")) · \(m.actionItems.count) tasks · \(m.participants.count) \(m.participants.count == 1 ? "Member" : "Members")")
                                     .font(.caption)
                                     .foregroundStyle(EaseTokens.inkSecondary)
                                     .lineLimit(1)
@@ -458,6 +464,8 @@ struct ThreadsScreen: View {
         return LazyVGrid(columns: cols, spacing: 10) {
             ForEach(Array(active.enumerated()), id: \.element.id) { idx, thread in
                 let linked = store.meetings.filter { $0.threadId == thread.id }
+                let allItems = linked.flatMap(\.actionItems)
+                let openTasks = allItems.filter { !$0.done }.count
                 let isCoral = idx.isMultiple(of: 2)
 
                 Button {
@@ -483,9 +491,9 @@ struct ThreadsScreen: View {
                             .multilineTextAlignment(.leading)
                             .lineLimit(2)
 
-                        Text(thread.lastDate)
-                            .font(.caption2.weight(.medium))
-                            .foregroundStyle(isCoral ? Color.white.opacity(0.85) : EaseTokens.inkSecondary)
+                        Text("\(allItems.count) tasks · \(openTasks) open")
+                            .font(.caption2.weight(.semibold))
+                            .foregroundStyle(isCoral ? Color.white.opacity(0.88) : Color(hex: 0x522882))
                     }
                     .padding(14)
                     .frame(maxWidth: .infinity, minHeight: 122, alignment: .topLeading)
@@ -676,39 +684,122 @@ private struct SwipeToDeleteRow<Content: View>: View {
     }
 }
 
+enum MeetingCardDisplayMode {
+    case standard
+    case taskContext
+}
+
 struct MeetingCardView: View {
     let meeting: Meeting
     var cardOpacity: Double = 1.0
+    var showAgendaChevron: Bool = true
+    var displayMode: MeetingCardDisplayMode = .standard
     let onTap: () -> Void
 
+    @State private var isExpanded = false
+
+    private var totalTasks: Int {
+        meeting.actionItems.count
+    }
+
+    private var doneTasks: Int {
+        meeting.actionItems.filter(\.done).count
+    }
+
+    private var openTasks: Int {
+        totalTasks - doneTasks
+    }
+
+    private var taskProgress: Double {
+        guard totalTasks > 0 else { return 0 }
+        return Double(doneTasks) / Double(totalTasks)
+    }
+
+    private var taskSummaryText: String {
+        if totalTasks == 0 {
+            return "No tasks"
+        }
+        if openTasks == 0 {
+            return "\(totalTasks)/\(totalTasks) done"
+        }
+        return "\(openTasks) open · \(totalTasks) tasks"
+    }
+
+    private var agendaPoints: [String] {
+        meeting.agendaPoints
+    }
+
     var body: some View {
-        Button(action: onTap) {
+        VStack(alignment: .leading, spacing: 0) {
             HStack(alignment: .center, spacing: 12) {
                 VStack(alignment: .leading, spacing: 0) {
-                    Text(meeting.date.replacingOccurrences(of: ", ", with: " · "))
-                        .font(.caption2.weight(.semibold))
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 9)
-                        .padding(.vertical, 3.5)
-                        .background(Color.white.opacity(0.14))
-                        .clipShape(Capsule())
-                        .overlay(
-                            Capsule()
-                                .strokeBorder(Color.white.opacity(0.16), lineWidth: 0.6)
-                        )
-                        .padding(.bottom, 7)
+                    HStack(spacing: 8) {
+                        Text(meeting.date.replacingOccurrences(of: ", ", with: " · "))
+                            .font(.caption2.weight(.semibold))
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 9)
+                            .padding(.vertical, 3.5)
+                            .background(Color.white.opacity(0.14))
+                            .clipShape(Capsule())
+                            .overlay(
+                                Capsule()
+                                    .strokeBorder(Color.white.opacity(0.16), lineWidth: 0.6)
+                            )
+
+                        Spacer(minLength: 6)
+
+                        if displayMode == .taskContext {
+                            HStack(spacing: 5) {
+                                Image(systemName: "person.2.fill")
+                                    .font(.caption2.weight(.semibold))
+                                    .foregroundStyle(Color.white.opacity(0.84))
+                                Text("\(meeting.participants.count) \(meeting.participants.count == 1 ? "Member" : "Members")")
+                                    .font(.caption2.weight(.semibold).monospacedDigit())
+                                    .foregroundStyle(Color.white.opacity(0.92))
+                            }
+                        } else {
+                            // Distinct Standalone Task Progress Indicator (mini circular gauge + status)
+                            HStack(spacing: 5) {
+                                ZStack {
+                                    Circle()
+                                        .stroke(Color.white.opacity(0.22), lineWidth: 2)
+                                    if totalTasks > 0 {
+                                        Circle()
+                                            .trim(from: 0, to: max(0.12, taskProgress))
+                                            .stroke(
+                                                openTasks == 0 ? Color(hex: 0x4ADE80) : EaseTokens.coral,
+                                                style: StrokeStyle(lineWidth: 2, lineCap: .round)
+                                            )
+                                            .rotationEffect(.degrees(-90))
+                                    }
+                                }
+                                .frame(width: 13, height: 13)
+
+                                Text(taskSummaryText)
+                                    .font(.caption2.weight(.semibold).monospacedDigit())
+                                    .foregroundStyle(openTasks > 0 ? Color.white.opacity(0.94) : Color.white.opacity(0.76))
+                            }
+                        }
+                    }
+                    .padding(.bottom, 8)
 
                     Text(meeting.title)
                         .font(.headline.weight(.bold))
                         .tracking(-0.3)
                         .foregroundStyle(.white)
                         .multilineTextAlignment(.leading)
-                        .lineLimit(1)
-
-                    Spacer(minLength: 8)
+                        .lineLimit(displayMode == .taskContext ? 2 : 1)
 
                     HStack(spacing: 8) {
-                        if meeting.participants.isEmpty {
+                        if displayMode == .taskContext {
+                            Image(systemName: "list.bullet.rectangle")
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(EaseTokens.coral)
+
+                            Text(agendaPoints.isEmpty ? "No agenda points" : "\(agendaPoints.count) \(agendaPoints.count == 1 ? "Agenda point" : "Agenda points")")
+                                .font(.footnote.weight(.medium))
+                                .foregroundStyle(Color.white.opacity(0.88))
+                        } else if meeting.participants.isEmpty {
                             Text("Add participants")
                                 .font(.footnote.weight(.medium))
                                 .foregroundStyle(Color.white.opacity(0.86))
@@ -722,51 +813,109 @@ struct MeetingCardView: View {
                                 .foregroundStyle(Color.white.opacity(0.86))
                         }
                     }
+                    .padding(.top, 10)
                 }
-
-                Spacer(minLength: 4)
 
                 Image(systemName: "chevron.right")
                     .font(.caption.weight(.bold))
                     .foregroundStyle(Color.white.opacity(0.78))
             }
-            .padding(.horizontal, 18)
-            .padding(.vertical, 13)
-            .frame(maxWidth: .infinity, alignment: .topLeading)
-            .frame(height: 108, alignment: .center)
-            .background(alignment: .topTrailing) {
-                ZStack(alignment: .topTrailing) {
-                    LinearGradient(
-                        stops: [
-                            .init(color: Color(hex: 0x450C26, alpha: 0.96 * cardOpacity), location: 0.0),
-                            .init(color: Color(hex: 0x52122F, alpha: 0.88 * cardOpacity), location: 0.50),
-                            .init(color: Color(hex: 0x5E1738, alpha: 0.80 * cardOpacity), location: 1.0)
-                        ],
-                        startPoint: .top,
-                        endPoint: .bottom
-                    )
+            .contentShape(Rectangle())
+            .onTapGesture(perform: onTap)
 
-                    Circle()
-                        .stroke(Color.white.opacity(0.12), lineWidth: 18)
-                        .frame(width: 112, height: 112)
-                        .offset(x: 34, y: -34)
+            if showAgendaChevron && isExpanded {
+                VStack(alignment: .leading, spacing: 8) {
+                    Rectangle()
+                        .fill(Color.white.opacity(0.14))
+                        .frame(height: 0.75)
+                        .padding(.top, 12)
+
+                    Text("Agenda")
+                        .font(.system(size: 10, weight: .bold))
+                        .tracking(0.8)
+                        .textCase(.uppercase)
+                        .foregroundStyle(Color.white.opacity(0.58))
+                        .padding(.top, 2)
+
+                    if agendaPoints.isEmpty {
+                        Text("No agenda points added yet.")
+                            .font(.footnote)
+                            .foregroundStyle(Color.white.opacity(0.66))
+                    } else {
+                        VStack(alignment: .leading, spacing: 6) {
+                            ForEach(Array(agendaPoints.enumerated()), id: \.offset) { _, point in
+                                HStack(alignment: .top, spacing: 8) {
+                                    Circle()
+                                        .fill(EaseTokens.coral)
+                                        .frame(width: 5, height: 5)
+                                        .padding(.top, 6)
+
+                                    Text(point)
+                                        .font(.footnote.weight(.medium))
+                                        .foregroundStyle(Color.white.opacity(0.90))
+                                        .fixedSize(horizontal: false, vertical: true)
+                                }
+                            }
+                        }
+                    }
                 }
+                .transition(.opacity.combined(with: .move(edge: .top)))
             }
-            .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: 22, style: .continuous)
-                    .strokeBorder(
-                        LinearGradient(
-                            colors: [Color.white.opacity(0.24), Color.white.opacity(0.08)],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        ),
-                        lineWidth: 0.8
-                    )
-            )
-            .shadow(color: Color(hex: 0x2B0C1B, alpha: 0.12), radius: 10, x: 0, y: 5)
+
+            if showAgendaChevron {
+                Button {
+                    withAnimation(EaseTokens.springAnimation) {
+                        isExpanded.toggle()
+                    }
+                } label: {
+                    Image(systemName: "chevron.down")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(Color.white.opacity(0.72))
+                        .rotationEffect(.degrees(isExpanded ? 180 : 0))
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 22)
+                        .padding(.top, 6)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(isExpanded ? "Hide agenda" : "Show agenda")
+            }
         }
-        .buttonStyle(.plain)
+        .padding(.horizontal, 18)
+        .padding(.top, 14)
+        .padding(.bottom, showAgendaChevron ? 8 : 14)
+        .frame(maxWidth: .infinity, alignment: .topLeading)
+        .background(alignment: .topTrailing) {
+            ZStack(alignment: .topTrailing) {
+                LinearGradient(
+                    stops: [
+                        .init(color: Color(hex: 0x450C26, alpha: 0.96 * cardOpacity), location: 0.0),
+                        .init(color: Color(hex: 0x52122F, alpha: 0.88 * cardOpacity), location: 0.50),
+                        .init(color: Color(hex: 0x5E1738, alpha: 0.80 * cardOpacity), location: 1.0)
+                    ],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+
+                Circle()
+                    .stroke(Color.white.opacity(0.12), lineWidth: 18)
+                    .frame(width: 112, height: 112)
+                    .offset(x: 34, y: -34)
+            }
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .strokeBorder(
+                    LinearGradient(
+                        colors: [Color.white.opacity(0.24), Color.white.opacity(0.08)],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    ),
+                    lineWidth: 0.8
+                )
+        )
+        .shadow(color: Color(hex: 0x2B0C1B, alpha: 0.12), radius: 10, x: 0, y: 5)
     }
 }
 

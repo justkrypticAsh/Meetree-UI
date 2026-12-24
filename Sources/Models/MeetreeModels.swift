@@ -21,6 +21,21 @@ enum CalendarViewMode: String, CaseIterable, Identifiable, Sendable {
     var id: String { rawValue }
 }
 
+enum ActionItemStatus: String, CaseIterable, Identifiable, Sendable {
+    case pending = "To Do"
+    case inProgress = "In Progress"
+    case completed = "Completed"
+
+    var id: String { rawValue }
+}
+
+struct TaskComment: Identifiable, Hashable, Sendable {
+    let id: String
+    var author: String
+    var text: String
+    var timestamp: String
+}
+
 struct ActionItem: Identifiable, Hashable, Sendable {
     let id: String
     var text: String
@@ -28,7 +43,15 @@ struct ActionItem: Identifiable, Hashable, Sendable {
     var assignedBy: String = "Aarav Sharma"
     var dueLabel: String? = nil
     var done: Bool
+    var inProgress: Bool = false
     var important: Bool
+    var comments: [TaskComment] = []
+
+    var status: ActionItemStatus {
+        if done { return .completed }
+        if inProgress { return .inProgress }
+        return .pending
+    }
 }
 
 struct TranscriptLine: Identifiable, Hashable, Sendable {
@@ -41,6 +64,9 @@ struct TranscriptLine: Identifiable, Hashable, Sendable {
 struct Meeting: Identifiable, Hashable, Sendable {
     let id: String
     var title: String
+    var agenda: String = ""
+    var venue: String = ""
+    var domain: String = "General"
     var date: String
     var duration: String
     var threadId: String?
@@ -56,6 +82,10 @@ struct Meeting: Identifiable, Hashable, Sendable {
     var openQuestions: [String]
     var actionItems: [ActionItem]
     var transcript: [TranscriptLine] = []
+
+    var agendaPoints: [String] {
+        agenda.parsedAgendaPoints
+    }
 }
 
 struct MeetingThread: Identifiable, Hashable, Sendable {
@@ -76,12 +106,32 @@ struct ChangeItem: Identifiable, Hashable, Sendable {
 struct ScheduledMeeting: Identifiable, Hashable, Sendable {
     let id: String
     var title: String
+    var agenda: String = ""
+    var venue: String = ""
+    var domain: String = "General"
     var dateKey: String
     var time: String
     var durationMinutes: Int = 60
     var organizer: String = "Aarav Sharma"
     var threadId: String?
     var participants: [String]
+
+    var agendaPoints: [String] {
+        agenda.parsedAgendaPoints
+    }
+}
+
+extension String {
+    var parsedAgendaPoints: [String] {
+        components(separatedBy: CharacterSet.newlines)
+            .compactMap { line in
+                let cleaned = line
+                    .trimmingCharacters(in: .whitespacesAndNewlines)
+                    .trimmingCharacters(in: CharacterSet(charactersIn: "•-*"))
+                    .trimmingCharacters(in: .whitespacesAndNewlines)
+                return cleaned.isEmpty ? nil : cleaned
+            }
+    }
 }
 
 struct ParticipantContact: Identifiable, Hashable, Sendable {
@@ -120,6 +170,7 @@ enum MeetreeRoute: Hashable {
     case threadInsights(threadId: String)
     case minutes(meetingId: String)
     case actionItems(meetingId: String?)
+    case taskDetail(meetingId: String, actionId: String)
     case chat
     case profile
     case settings
